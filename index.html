@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Праздничные открытки</title>
+<meta name="claude:search" content="Конструктор новогодних и рождественских открыток: человек выбирает рисунок и поздравление на украинском или русском либо накладывает свой прозрачный текст PNG или SVG на фон, добавляет имя и подпись и скачивает картинку для мессенджера. Красная шапка с крупной открыткой, ниже сетка рисунков и список текстов. Greeting card maker, Christmas and New Year cards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lobster&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0c10);--ink:light-dark(#2a1216,#fbeeee);--soft:light-dark(#f9e9e8,#3a181e);--red:#ad1a2b;--on:light-dark(#0f4a3c,#8fdcc0);--ont:light-dark(#fff,#08251d);--mute:light-dark(#6d4a4e,#d3b0b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:var(--soft);padding:8px 16px;font-weight:700;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--ont)}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+h2{font:400 26px/1.1 Lobster,Georgia,serif;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid}
+#top{background:var(--red);color:#fff;padding:20px 16px 24px;text-align:center}
+h1{font:400 clamp(32px,7vw,46px)/1.05 Lobster,Georgia,serif;margin:0 0 14px}
+#big{display:block;margin:0 auto;max-width:100%;max-height:62vh;border-radius:14px;box-shadow:0 14px 34px #4d0610aa;background:#7d101d}
+#top .row{justify-content:center;margin:14px 0 0}
+#top button{background:#8b1120;color:#fff}#top button[aria-pressed=true]{background:#fff;color:#8b1120}
+#side{padding:24px 16px;max-width:760px;width:100%;margin:auto}
+section{margin-bottom:32px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#top{position:sticky;top:0;height:calc(100vh - 72px);align-self:start}#side{margin:0}}
+</style>
+<main><div id="top"><h1>Праздничные открытки</h1>
+<img id="big" alt="Выбранная открытка" width="1080" height="1350" style="width:auto;height:auto">
+<div class="row" id="fmt" role="group" aria-label="Формат"></div></div>
+<div id="side">
+<style>
+#pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){#pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#pics button{padding:0;background:none;border-radius:10px;overflow:hidden;position:relative;line-height:0}
+#pics canvas{width:100%;height:auto;display:block}
+#pics button[aria-pressed=true]{box-shadow:0 0 0 4px var(--on)}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+</style>
+<section><h2>Картинка</h2><div id="pics"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="row" style="margin:12px 0 0"><button id="add">Добавить свой фон</button><button id="pos" hidden></button><button id="del" hidden>Убрать этот фон</button></div></section>
+<style>
+#txts{display:grid;gap:8px}#txts button{text-align:start;font-weight:500;padding:12px 14px;line-height:1.4}#txts b{display:block}
+label{display:block;font-weight:700;margin:12px 0 0}
+input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:11px 13px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);font-size:16px;font-weight:500}
+textarea{min-height:104px;resize:vertical}
+</style>
+<section><h2>Поздравление</h2><div class="row" id="lang" role="group" aria-label="Язык"></div><div class="row" id="cat" role="group" aria-label="Тема"></div><div id="txts"></div>
+<style>#lays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}#lays:empty{display:none}#lays button{padding:8px;aspect-ratio:1;background:#7c8794}#lays button[aria-pressed=true]{background:#4c5a69;box-shadow:0 0 0 4px var(--on)}#lays img{width:100%;height:100%;object-fit:contain;display:block}</style>
+<h2 style="margin-top:28px">Свой текст слоем</h2><div id="lays"></div>
+<input type="file" id="lfile" accept="image/png,image/svg+xml,image/webp" hidden>
+<div class="row" style="margin:0"><button id="ladd">Добавить PNG или SVG</button><button id="ldel" hidden>Убрать этот слой</button><button id="only">Скачать текст без фона</button></div>
+<p class="note">Нужен прозрачный фон. Слой в пропорциях открытки ляжет на неё целиком, другой впишется в место для текста. В SVG переведите шрифты в кривые.</p></section>
+<section><h2>Сделать личной</h2>
+<label>Обращение<input type="text" id="to" maxlength="40" placeholder="Дорога Марино!"></label>
+<label>Заголовок<input type="text" id="head" maxlength="60"></label>
+<label>Текст<textarea id="body" maxlength="320"></textarea></label>
+<label>Подпись<input type="text" id="from" maxlength="50"></label>
+<p style="font-weight:700;margin:14px 0 6px">Шрифт</p><div class="row" id="font" role="group" aria-label="Шрифт"></div></section>
+</div></main>
+<style>
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);box-shadow:0 -3px 16px #0003;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:2}
+#save,#share{background:var(--red);color:#fff;flex:0 1 220px}#share{background:var(--on);color:var(--ont)}#bar button{flex-shrink:0}#save{flex-basis:auto;flex-grow:1;max-width:260px}
+#msg{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:440px;background:#0f4a3c;color:#fff;border-radius:12px;padding:12px 16px;z-index:3;text-align:center}
+#msg:empty{display:none}#bar button{padding-inline:12px}
+</style>
+<div id="msg" role="status"></div>
+<div id="bar"><button id="save">Скачать</button><button id="share" hidden>Отправить</button><button id="mix">Случайная</button><button id="copy">Текст</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),TAU=Math.PI*2;
+// ---------- Тексты: [заголовок, поздравление]
+const CATS={xmas:'Рождество',ny:'Новый год',fam:'Семье',fr:'Друзьям',work:'Коллегам',short:'Коротко'};
+const T={uk:{
+xmas:[['З Різдвом!','Нехай у домі буде тепло, за столом — усі свої, а на серці — спокій і світло.'],
+['Христос народився!','Славімо Його! Миру вашій родині, здоров’я кожному й віри, що додає сили.'],
+['Світлого Різдва!','Хай різдвяна зірка освітить дорогу додому всім, на кого чекають.'],
+['Веселого Різдва!','Смачної куті, дзвінкої коляди та добрих новин у кожну оселю!']],
+ny:[['З Новим 2027 роком!','Нехай він принесе мир, здоров’я і багато причин усміхатися.'],
+['З Новим роком!','Хай усе важке залишиться в старому році, а все добре піде з вами далі.'],
+['Щасливого Нового року!','Нехай збудеться те бажання, яке ви загадуєте вже не вперше.'],
+['Вітаю з 2027-м!','Дванадцять місяців здоров’я, 52 тижні радості та 365 мирних днів!']],
+fam:[['Рідні мої, зі святами!','Дякую, що ви є. Бережіть себе — ви моє найбільше багатство.'],
+['З Новим роком, родино!','Хай наш стіл завжди збирає всіх, а домашнє тепло гріє навіть на відстані.'],
+['Зі святом, мої любі!','Міцного здоров’я, спокійних ночей і якнайбільше часу разом.'],
+['Обіймаю вас!','Нехай у нашому домі завжди пахне ялинкою, мандаринами й щастям.']],
+fr:[['Зі святами, друже!','Менше тривог, більше зустрічей — і щоб заряду вистачало не лише в павербанку!'],
+['З Новим роком!','Нехай плани збуваються, а те, що пішло не за планом, виявиться ще кращим.'],
+['Святкуймо!','Бажаю стільки радості, скільки мандаринів ми з’їмо за ці вихідні.'],
+['Гарних свят!','Дякую за рік дружби. Наступного — ще більше розмов, сміху й пригод!']],
+work:[['Вітаємо зі святами!','Дякуємо за спільну роботу. Нехай новий рік принесе стабільність, цікаві проєкти та добрі результати.'],
+['З Новим роком, колеги!','Здоров’я вам і вашим родинам, натхнення в роботі та справжнього відпочинку після неї.'],
+['Щасливого Нового року!','Цінуємо вашу довіру та партнерство. Миру, зростання й успіху вашій справі!'],
+['Зі святами, командо!','Хай дедлайни будуть реальними, кава — гарячою, а вихідні — справді вихідними.']],
+short:[['З Різдвом!','Тепла, миру й любові.'],['З Новим роком!','Здоров’я, радості, миру!'],['Зі святами!','Хай усе буде добре.'],['Веселих свят!','Обіймаю міцно!']]},
+ru:{
+xmas:[['С Рождеством!','Пусть в доме будет тепло, за столом — все свои, а на сердце — покой и свет.'],
+['Светлого Рождества!','Мира вашей семье, здоровья каждому и веры, которая придаёт сил.'],
+['С Рождеством Христовым!','Пусть рождественская звезда осветит дорогу домой всем, кого ждут.'],
+['Весёлого Рождества!','Вкусного ужина, звонких колядок и добрых новостей в каждый дом!']],
+ny:[['С Новым 2027 годом!','Пусть он принесёт мир, здоровье и много поводов улыбаться.'],
+['С Новым годом!','Пусть всё тяжёлое останется в старом году, а всё хорошее пойдёт с вами дальше.'],
+['Счастливого Нового года!','Пусть сбудется то желание, которое вы загадываете уже не в первый раз.'],
+['Поздравляю с 2027-м!','Двенадцать месяцев здоровья, 52 недели радости и 365 мирных дней!']],
+fam:[['Родные мои, с праздником!','Спасибо, что вы есть. Берегите себя — вы моё главное богатство.'],
+['С Новым годом, семья!','Пусть наш стол всегда собирает всех, а домашнее тепло греет даже на расстоянии.'],
+['С праздником, любимые!','Крепкого здоровья, спокойных ночей и как можно больше времени вместе.'],
+['Обнимаю вас!','Пусть в нашем доме всегда пахнет ёлкой, мандаринами и счастьем.']],
+fr:[['С праздниками!','Меньше тревог, больше встреч — и чтобы заряда хватало не только в павербанке!'],
+['С Новым годом!','Пусть планы сбываются, а то, что пошло не по плану, окажется ещё лучше.'],
+['Празднуем!','Желаю столько радости, сколько мандаринов мы съедим за эти выходные.'],
+['Хороших праздников!','Спасибо за год дружбы. В следующем — ещё больше разговоров, смеха и приключений!']],
+work:[['Поздравляем с праздниками!','Спасибо за совместную работу. Пусть новый год принесёт стабильность, интересные проекты и хорошие результаты.'],
+['С Новым годом, коллеги!','Здоровья вам и вашим семьям, вдохновения в работе и настоящего отдыха после неё.'],
+['Счастливого Нового года!','Ценим ваше доверие и партнёрство. Мира, роста и успеха вашему делу!'],
+['С праздником, команда!','Пусть дедлайны будут реальными, кофе — горячим, а выходные — действительно выходными.']],
+short:[['С Рождеством!','Тепла, мира и любви.'],['С Новым годом!','Здоровья, радости, мира!'],['С праздниками!','Пусть всё будет хорошо.'],['Весёлых праздников!','Крепко обнимаю!']]}};
+const FONTS={lob:['Lobster','Lobster',400,1],cav:['Рукописный','Caveat',700,1.2],play:['Классика','Playfair Display',700,.92],nun:['Простой','Nunito',800,.88]};
+const FMT={p:['Открытка',1350],q:['Квадрат',1080],s:['Сторис',1920]};
+const W=1080;
+
+// ---------- Помощники рисования
+let c,H,seed;
+const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const sky=(...cs)=>{const g=c.createLinearGradient(0,0,0,H);cs.forEach((k,i)=>g.addColorStop(i/(cs.length-1),k));c.fillStyle=g;c.fillRect(0,0,W,H)};
+const circ=(x,y,r,k)=>{c.fillStyle=k;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+const ell=(x,y,a,b,k,rot=0)=>{c.fillStyle=k;c.beginPath();c.ellipse(x,y,a,b,rot,0,TAU);c.fill()};
+const box=(x,y,w,h,k,r=0)=>{c.fillStyle=k;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+const poly=(k,...p)=>{c.fillStyle=k;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()};
+const line=(k,w,x,y,...q)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x,y);q.length>2?c.quadraticCurveTo(...q):c.lineTo(...q);c.stroke()};
+const glow=(x,y,r,k)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k);g.addColorStop(1,k.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+const hill=(y,a,f,p,k)=>{c.fillStyle=k;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=20)c.lineTo(x,y+Math.sin(x/W*f+p)*a);c.lineTo(W,H);c.fill()};
+let zone=[0,0];
+const snow=(n,k='#ffffff',m=6)=>{for(let i=0;i<n;i++){const y=R()*H,z=y>zone[0]&&y<zone[1];c.globalAlpha=z?.16:.35+R()*.6;circ(R()*W,y,1.5+R()*m,k)}c.globalAlpha=1};
+const star=(x,y,r,k,n=5,q=.45)=>{c.fillStyle=k;c.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,s=i%2?r*q:r;c.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}c.closePath();c.fill()};
+// ель: основание (x,y), высота h
+const fir=(x,y,h,k,d,sn)=>{box(x-h*.035,y-h*.08,h*.07,h*.1,'#5a3625');for(let i=0;i<4;i++){const b=y-h*.06-i*h*.2,w=h*(.33-i*.062),t=b-h*.36;
+ for(const [col,l] of [[k,-1],[d,0]]){c.fillStyle=col;c.beginPath();c.moveTo(x,t);c.quadraticCurveTo(x+w*.35,b-h*.1,x+w,b);c.quadraticCurveTo(x+w*.5,b+h*.035,x,b+h*.02);if(l){c.quadraticCurveTo(x-w*.5,b+h*.035,x-w,b);c.quadraticCurveTo(x-w*.35,b-h*.1,x,t)}c.fill()}
+ if(sn){c.fillStyle=sn;c.beginPath();c.moveTo(x,t);c.quadraticCurveTo(x-w*.35,b-h*.1,x-w,b);c.quadraticCurveTo(x-w*.45,b-h*.03,x-w*.1,t+h*.16);c.fill()}}};
+// ветка хвои от (x,y) под углом a, длиной l
+const twig=(x,y,a,l,k='#1d6b4f',k2='#2f8a66')=>{c.save();c.translate(x,y);c.rotate(a);line('#5a3a26',7,0,0,l,0);for(let i=0;i<l;i+=9){const s=62*(1-i/l*.55);line(i%2?k:k2,5,i,0,i+s*.75,-s);line(i%2?k2:k,5,i,0,i+s*.75,s)}c.restore()};
+const ball=(x,y,r,k,d,str)=>{if(str!=null)line('#e9c46a',4,x,str,x,y-r);box(x-r*.17,y-r*1.16,r*.34,r*.22,'#e9c46a',4);circ(x,y,r,d);c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();circ(x-r*.18,y-r*.16,r*.95,k);c.restore();ell(x-r*.4,y-r*.45,r*.2,r*.12,'#ffffffaa',-.7)};
+const house=(x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);glow(0,-70,260,'#ffc65a66');box(-120,-140,240,145,'#7a4630');box(0,-140,120,145,'#5f3424');box(60,-275,36,90,'#5f3424');box(54,-285,48,18,'#fff',8);
+ poly('#3d2430',-150,-130,0,-260,150,-130);c.fillStyle='#fff';c.beginPath();c.moveTo(-172,-122);c.quadraticCurveTo(-60,-200,0,-282);c.quadraticCurveTo(60,-200,172,-122);c.quadraticCurveTo(150,-100,125,-125);c.quadraticCurveTo(60,-150,0,-222);c.quadraticCurveTo(-60,-150,-125,-125);c.quadraticCurveTo(-150,-100,-172,-122);c.fill();
+ for(const a of[-88,34]){box(a,-100,54,56,'#ffd36b',4);line('#7a4630',5,a+27,-100,a+27,-44);line('#7a4630',5,a,-72,a+54,-72)}box(-24,-92,46,97,'#3d2430',6);c.restore()};
+const cup=(x,y)=>{c.strokeStyle='#c8202f';c.lineWidth=34;c.beginPath();c.arc(x+190,y-170,75,-1.4,1.5);c.stroke();ell(x,y+4,250,34,'#00000033');box(x-180,y-320,360,320,'#d92b3a',[10,10,90,90]);c.save();c.beginPath();c.roundRect(x-180,y-320,360,320,[10,10,90,90]);c.clip();box(x+80,y-320,120,320,'#b01c2b');for(let i=0;i<6;i++){star(x-150+i*62,y-165,26,'#fff',6,.35)}c.restore();
+ ell(x,y-320,180,40,'#f3e3d3');ell(x,y-318,160,31,'#5b2f1e');for(const[a,b,r]of[[-80,-336,.2],[-10,-326,-.2],[60,-340,.3],[15,-360,0]]){c.save();c.translate(x+a,y+b);c.rotate(r);box(-34,-24,68,48,'#fff',14);box(-34,8,68,16,'#ead9dc',8);c.restore()}};
+const flute=(x,y,a)=>{c.save();c.translate(x,y);c.rotate(a);line('#ffffffcc',10,0,-190,0,0);ell(0,4,78,14,'#ffffffcc');c.beginPath();c.moveTo(-62,-520);c.bezierCurveTo(-84,-330,-60,-210,0,-190);c.bezierCurveTo(60,-210,84,-330,62,-520);c.closePath();c.fillStyle='#ffffff3a';c.fill();c.save();c.clip();const g=c.createLinearGradient(0,-440,0,-190);g.addColorStop(0,'#ffe49a');g.addColorStop(1,'#eea63a');c.fillStyle=g;c.fillRect(-100,-440,200,260);for(let i=0;i<26;i++)circ(-60+R()*120,-430+R()*220,2+R()*6,'#ffffffbb');box(-100,-446,200,14,'#fff6d8');c.restore();line('#ffffff99',8,-52,-490,-58,-340);c.strokeStyle='#ffffffcc';c.lineWidth=5;c.beginPath();c.ellipse(0,-520,62,10,0,0,TAU);c.stroke();c.restore()};
+const gift=(x,y,w,h,k,d,r)=>{box(x,y-h,w,h,k,8);box(x+w*.72,y-h,w*.28,h,d,8);box(x-12,y-h-6,w+24,h*.22+16,k,8);box(x-12,y-h+h*.22,w+24,10,d);box(x+w*.43,y-h-6,w*.14,h+6,r);const t=y-h-8,m=x+w/2;for(const s of[-1,1]){c.strokeStyle=r;c.lineWidth=20;c.beginPath();c.moveTo(m,t);c.bezierCurveTo(m+s*50,t-100,m+s*140,t-60,m,t);c.stroke()}circ(m,t-6,18,r)};
+const bird=(x,y,s,f)=>{c.save();c.translate(x,y);c.scale(s*f,s);poly('#1f2430',-70,20,-185,70,-170,95,-60,60);ell(0,0,95,82,'#75808f',.35);ell(28,14,74,72,'#e2453c',.2);ell(-30,-4,72,42,'#39414f',.5);line('#fff',9,-62,14,-30,34);circ(58,-62,46,'#1f2430');poly('#39414f',94,-74,128,-54,92,-44);circ(70,-70,8,'#fff');circ(72,-70,5,'#000');line('#5a3a26',7,8,78,8,98);line('#5a3a26',7,34,76,34,98);c.restore()};
+const berries=(x,y)=>{for(const[a,b]of[[0,50],[-32,62],[32,62],[-16,88],[18,90],[0,116],[-44,92],[46,94]]){line('#6b4a35',4,x,y,x+a,y+b);circ(x+a,y+b,19,'#c9202b');circ(x+a-6,y+b-6,5,'#ffb3a8')}ell(x,y+38,40,13,'#fff')};
+const tang=(x,y,r,leaf)=>{ell(x+10,y+r*.93,r,r*.16,'#00000030');circ(x,y,r,'#e87411');c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();circ(x-r*.16,y-r*.16,r*.95,'#ff9626');c.restore();for(let i=0;i<14;i++)circ(x-r*.6+R()*r*1.2,y-r*.5+R()*r*1.1,3,'#e8741166');ell(x-r*.42,y-r*.45,r*.18,r*.1,'#ffffff88',-.7);star(x,y-r*.72,r*.13,'#3c6b2c');if(leaf){ell(x+r*.4,y-r*.98,r*.42,r*.17,'#3f8f3f',-.4);line('#2c6b2f',4,x+r*.05,y-r*.82,x+r*.75,y-r*1.12)}};
+const rosette=(x,y,p)=>{for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){const a=Math.abs(i),b=Math.abs(j);let k=0;if(a+b<=8&&a!==b&&a+b>1)k='#c21a27';if(a===b&&a>4&&a<8)k='#1c1c20';if(a+b===10&&Math.min(a,b)>1&&a!==b)k='#1c1c20';if(k){c.fillStyle=k;c.fillRect(x+i*p-p/2+1,y+j*p-p/2+1,p-2,p-2)}}};
+
+// ---------- Картинки: рисунок r(), зона текста a() -> [верх, низ], цвет
+const S={
+night:{n:'Зимняя ночь',i:'#fff',a:()=>[70,H-600],r(){sky('#0b1d47','#234a8a','#6f8fc4');for(let i=0;i<90;i++)circ(R()*W,R()*H*.7,1+R()*3,'#ffffffcc');glow(890,H-640,190,'#fff3c4aa');circ(890,H-640,62,'#fff6d6');hill(H-400,45,5,1,'#8ea9d6');for(const[x,h]of[[60,250],[210,190],[640,210],[1010,270]])fir(x,H-350,h,'#3f6797','#33557f');hill(H-300,40,6,3,'#c3d4ef');house(430,H-230,1.15);fir(170,H-150,390,'#1f5a55','#17463f','#fff');fir(880,H-130,450,'#1f5a55','#17463f','#fff');hill(H-160,28,5,.4,'#f4f8ff');snow(110)}},
+tree:{n:'Ёлка',i:'#fff3dc',a:()=>[45,H-765],r(){sky('#7f1020','#b3202f');for(let i=0;i<40;i++)star(R()*W,R()*H,6+R()*10,'#ffffff22',4,.3);glow(540,H-330,520,'#ffb45a66');hill(H-110,14,5,1,'#fff');gift(180,H-70,170,130,'#f0b63f','#d1942a','#fff');fir(540,H-80,640,'#1c7452','#125a3f');for(let q=0;q<4;q++)for(let i=0;i<=8;i++){const w=175-q*34,x=540-w+i*w/4,y=H-175-q*128+Math.sin(i/8*Math.PI)*34;circ(x,y,20,'#ffd76b44');circ(x,y,9,['#ffe08a','#ff6b5e','#8fd6ff'][i%3])}star(540,H-690,58,'#ffd35a');gift(715,H-65,150,170,'#3b7fc0','#2c669f','#ffe08a');snow(70)}},
+balls:{n:'Шары',i:'#7c1322',a:()=>[600,H-60],r(){sky('#fff6ea','#fbdcd0');for(const[x,a,l]of[[-20,.35,420],[120,.9,300],[360,.5,330],[600,2.6,300],[760,1.2,260],[1100,2.75,430],[960,2.1,320]])twig(x,-10,a,l);ball(210,420,100,'#d92b3a','#a81626',90);ball(470,300,78,'#e9b13d','#c78c22',60);ball(690,470,92,'#1d7a5a','#125a41',60);ball(910,330,108,'#d92b3a','#a81626',60);star(470,300,34,'#fff3cf',6,.4);star(210,420,46,'#fff3cf',8,.4);star(910,330,48,'#fff3cf',8,.4);snow(60,'#ffffff',9)}},
+carp:{n:'Карпаты',i:'#4a1c45',a:()=>[70,H-690],r(){sky('#ffd9b0','#ffb3a0','#f08fa0');glow(700,H-560,330,'#fff4c8ee');circ(700,H-540,78,'#fff4cf');poly('#cf86a8',0,H-420,170,H-590,330,H-480,520,H-660,740,H-470,900,H-600,W,H-500,W,H,0,H);poly('#ffe9ea',520,H-660,440,H-588,490,H-596,520,H-560,560,H-590,596,H-594);poly('#ffe9ea',170,H-590,112,H-530,160,H-545,190,H-528,226,H-552);hill(H-390,48,7,2,'#9f5f94');hill(H-300,46,6,.2,'#6d437f');for(let i=0;i<16;i++)fir(i*72+R()*30,H-230+R()*25,110+R()*70,'#4a3069','#3d2659');hill(H-200,34,5,2.4,'#f7e4ee');house(760,H-150,.95);fir(130,H-60,360,'#2f2550','#251c42','#fbeef5');fir(985,H-40,300,'#2f2550','#251c42','#fbeef5');hill(H-80,16,6,1,'#fff7fa');snow(50)}},
+candle:{n:'Свеча у окна',i:'#ffe9c2',a:()=>[70,H-640],r(){sky('#3a1626','#5c2430');box(150,H-600,780,490,'#1b3563',[260,260,0,0]);c.save();c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.clip();for(let i=0;i<60;i++)circ(150+R()*780,H-600+R()*480,2+R()*5,'#ffffffbb');hill(H-190,24,8,1,'#9fb8e0');fir(270,H-150,210,'#2b5078','#234466','#dbe7fa');fir(820,H-150,260,'#2b5078','#234466','#dbe7fa');c.restore();c.strokeStyle='#8a4a34';c.lineWidth=22;c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.stroke();line('#8a4a34',14,540,H-600,540,H-110);line('#8a4a34',14,150,H-340,930,H-340);box(90,H-120,900,40,'#a65b3f',8);box(90,H-88,900,14,'#7a3f2c');glow(540,H-385,360,'#ffc65acc');box(490,H-320,100,205,'#fff1d6',10);box(562,H-320,28,205,'#ecd3ab',10);line('#40211a',6,540,H-320,540,H-345);c.fillStyle='#ffb02e';c.beginPath();c.moveTo(540,H-450);c.quadraticCurveTo(590,H-360,540,H-335);c.quadraticCurveTo(490,H-360,540,H-450);c.fill();ell(540,H-362,14,24,'#fff6d0');twig(480,H-112,3.05,270);twig(600,H-112,.08,270);circ(420,H-120,22,'#d92b3a');circ(665,H-118,22,'#d92b3a');circ(700,H-134,18,'#d92b3a')}},
+man:{n:'Снеговик',i:'#133a63',a:()=>[50,H-700],r(){sky('#9fd4f2','#dff2fb');hill(H-260,50,5,2,'#c5e3f3');fir(130,H-170,360,'#2c8064','#216650','#fff');fir(960,H-150,420,'#2c8064','#216650','#fff');hill(H-160,26,5,0,'#fff');ell(560,H-70,220,24,'#b9d8ea');line('#6b4430',14,400,H-330,270,H-440);line('#6b4430',9,310,H-405,262,H-392);line('#6b4430',14,680,H-330,815,H-420);circ(540,H-190,140,'#d5e8f3');circ(532,H-196,133,'#fff');circ(540,H-360,104,'#d5e8f3');circ(533,H-365,98,'#fff');circ(540,H-500,80,'#d5e8f3');circ(534,H-503,75,'#fff');circ(512,H-515,9,'#222');circ(566,H-515,9,'#222');poly('#ef7d22',538,H-500,640,H-478,538,H-474);c.strokeStyle='#222';c.lineWidth=6;c.beginPath();c.arc(538,H-478,38,.5,2.4);c.stroke();for(const y of[390,345,300])circ(540,H-y,10,'#222');c.strokeStyle='#d92b3a';c.lineWidth=36;c.beginPath();c.arc(540,H-520,96,.65,2.5);c.stroke();box(590,H-450,38,130,'#b81d2c',8);box(455,H-574,170,26,'#1f2f52',10);box(480,H-680,120,112,'#1f2f52',10);box(480,H-600,120,24,'#d92b3a');snow(90)}},
+emb:{n:'Вышиванка',i:'#8f1420',a:()=>[330,H-330],r(){sky('#fffdf8','#f8f1e6');c.strokeStyle='#e9dfcf';c.lineWidth=1;c.beginPath();for(let i=0;i<W;i+=12){c.moveTo(i,0);c.lineTo(i,H)}for(let i=0;i<H;i+=12){c.moveTo(0,i);c.lineTo(W,i)}c.stroke();for(const y of[160,H-160]){for(let i=0;i<5;i++)rosette(108+i*216,y,12);for(const d of[-126,126])for(let x=0;x<90;x++){const z=Math.abs(x%8-4);c.fillStyle='#c21a27';c.fillRect(x*12+1,y+d+z*6*(d>0?1:-1)-5,10,10);if(z===4){c.fillStyle='#1c1c20';c.fillRect(x*12+1,y+d-5,10,10)}}}}},
+cocoa:{n:'Какао',i:'#fff0dc',a:()=>[70,H-600],r(){sky('#0f4a4a','#1c6b62');for(let i=0;i<22;i++)star(R()*W,R()*(H-300),10+R()*20,'#ffffff20',6,.3);box(0,H-170,W,170,'#9a5a38');box(0,H-170,W,16,'#b87248');glow(520,H-420,330,'#ffd9a055');for(const x of[450,540,620])line('#ffffff44',14,x,H-430,x+50,H-490,x,H-545);cup(520,H-90);line('#fff',30,880,H-70,880,H-250);c.save();c.lineWidth=30;c.strokeStyle='#fff';c.beginPath();c.arc(835,H-250,45,Math.PI,TAU);c.stroke();c.setLineDash([24,24]);c.lineCap='butt';c.strokeStyle='#d92b3a';c.beginPath();c.moveTo(880,H-60);c.lineTo(880,H-250);c.arc(835,H-250,45,0,Math.PI,true);c.stroke();c.restore();star(190,H-80,90,'#c47a3d');star(190,H-88,80,'#dd9650');for(let i=0;i<5;i++){const a=i*TAU/5-Math.PI/2;circ(190+Math.cos(a)*50,H-88+Math.sin(a)*50,8,'#fff')}snow(40,'#ffffff',4)}},
+wine:{n:'Бокалы',i:'#fff1c9',a:()=>[70,H-680],r(){sky('#1d1038','#4a1f55','#8a3560');for(let i=0;i<46;i++){c.globalAlpha=.1+R()*.25;circ(R()*W,H-R()*760,14+R()*54,['#ffd36b','#ff9f7a','#fff1c9'][i%3])}c.globalAlpha=1;glow(540,H-560,300,'#fff1c988');flute(340,H-50,.2);flute(740,H-50,-.2);for(const[x,y,r]of[[540,640,34],[480,600,16],[610,610,18],[540,560,12]])star(x,H-y,r,'#fff6d8',4,.22);snow(50,'#ffe9a8',4)}},
+gifts:{n:'Подарки',i:'#fff',a:()=>[70,H-600],r(){sky('#0f5a48','#1b7a5f');for(let i=0;i<34;i++)star((i%6)*200+(i/6|0)%2*100+20,(i/6|0)*H/5+60,15,'#ffffff1f',4,.25);hill(H-120,12,5,1,'#f4faf7');gift(150,H-70,330,230,'#d92b3a','#b01c2b','#ffe08a');gift(500,H-60,380,290,'#f2b63d','#d3952a','#c21a27');gift(230,H-312,220,120,'#fff','#e3dcd2','#1b7a5f');gift(800,H-45,190,150,'#3f7fc4','#2d66a5','#fff');ball(95,H-90,56,'#e9b13d','#c78c22');snow(60)}},
+tang:{n:'Мандарины',i:'#fff',a:()=>[70,H-560],r(){sky('#b8322a','#d9542f');glow(540,H-240,560,'#ffcf7a55');box(0,H-130,W,130,'#8f231f');twig(330,H-330,3.5,330);twig(760,H-330,-.35,330);twig(300,H-150,2.95,330);twig(800,H-150,.2,330);tang(400,H-190,120,1);tang(690,H-190,124,0);tang(545,H-340,122,1);tang(890,H-130,86,1);tang(200,H-125,80,0);for(const[x,y]of[[320,70],[560,60],[760,62]]){star(x,H-y,34,'#7a4a25',8,.5);circ(x,H-y,9,'#4d2b13')}snow(40,'#ffffff',4)}},
+birds:{n:'Снегири',i:'#223049',a:()=>[70,H-620],r(){sky('#dbe6f2','#f7fafd');glow(800,H-700,400,'#ffffffcc');hill(H-190,40,6,2,'#c9d8e8');hill(H-90,20,5,0,'#fff');line('#5a3a26',30,-20,H-230,500,H-330,1100,H-270);line('#fff',12,-20,H-247,500,H-347,1100,H-287);line('#5a3a26',14,760,H-300,880,H-420,990,H-450);line('#5a3a26',14,180,H-262,110,H-390,60,H-420);bird(330,H-400,1.05,1);bird(640,H-408,1.15,-1);berries(130,H-250);berries(520,H-300);berries(870,H-295);berries(980,H-445);berries(60,H-415);snow(90,'#ffffff',9)}}
+};
+
+// ---------- Состояние
+let st={pic:'night',fmt:'p',lang:'uk',cat:'ny',font:'lob',to:'',head:T.uk.ny[0][0],body:T.uk.ny[0][1],from:'',pos:'bot',lay:''},photos=[];
+try{st={...st,...JSON.parse(localStorage.getItem('cards.st')||'{}')};photos=JSON.parse(localStorage.getItem('cards.ph')||'[]')}catch(e){}
+const keep=()=>{try{localStorage.setItem('cards.st',JSON.stringify(st))}catch(e){}};
+const keepPh=()=>{try{localStorage.setItem('cards.ph',JSON.stringify(photos.filter(p=>!p.gh)));return 1}catch(e){return 0}};
+const imgs={},load=p=>new Promise(r=>{const i=new Image;i.onload=()=>{imgs[p.id]=i;r()};i.onerror=r;i.src=p.src});
+const photo=k=>photos.find(p=>p.id===k);
+if(!S[st.pic]&&!photo(st.pic))st.pic='night';if(st.lay&&!photo(st.lay))st.lay='';
+
+// ---------- Текст
+function wrap(t,w){const o=[];for(const para of t.split('\n')){let l='';for(const x of para.split(/\s+/)){const n=l?l+' '+x:x;if(l&&c.measureText(n).width>w){o.push(l);l=x}else l=n}o.push(l)}return o}
+function text(y0,y1,ink,sh){
+ const im=imgs[st.lay];if(im){const a=im.width||W,b=im.height||W;if(Math.abs(a/b/(W/H)-1)<.03){c.drawImage(im,0,0,W,H);return}const s=Math.min((W-90)/a,(y1-y0)/b);c.drawImage(im,(W-a*s)/2,(y0+y1-b*s)/2,a*s,b*s);return}
+ const[,fam,wt,k]=FONTS[st.font],f=(s)=>`${wt} ${s}px "${fam}", Georgia, serif`,mw=W-150;let z=1,L,h;
+ for(;z>.3;z-=.04){L=[];h=0;const put=(t,s,gap,lh)=>{if(!t.trim())return;if(L.length)h+=gap*z;c.font=f(s*z*k);for(const l of wrap(t.trim(),mw)){L.push([l,s*z*k,h+s*z*lh*.8]);h+=s*z*lh;if(c.measureText(l).width>mw)h+=1e5}};
+  put(st.to,56,0,1.2);put(st.head,124,18,1.08);put(st.body,58,34,1.28);put(st.from,50,34,1.2);if(h<=y1-y0)break}
+ c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=ink;if(sh){c.shadowColor=sh;c.shadowBlur=18*c.getTransform().a}
+ for(const[l,s,y]of L){c.font=f(s);c.fillText(l,W/2,y0+(y1-y0-h)/2+y)}c.shadowBlur=0;c.shadowColor='transparent'}
+const bgs={};
+function render(cv,k,w){H=FMT[st.fmt][1];const q=w/W,key=k+st.fmt+w;cv.width=w;cv.height=Math.round(H*q);
+ let b=bgs[key];if(!b){b=document.createElement('canvas');b.width=cv.width;b.height=cv.height;c=b.getContext('2d');c.scale(q,q);seed=77;if(S[k]){zone=S[k].a();S[k].r()}else{const i=imgs[k];c.fillStyle='#333';c.fillRect(0,0,W,H);if(i){const a=i.width||W,b=i.height||W,s=Math.max(W/a,H/b);c.drawImage(i,(W-a*s)/2,(H-b*s)/2,a*s,b*s)}}bgs[key]=b}
+ c=cv.getContext('2d');c.drawImage(b,0,0);c.scale(q,q);
+ if(S[k]){const a=S[k].a();text(a[0],a[1],S[k].i,S[k].i.startsWith('#f')?'#00000066':'')}
+ else{const up=st.pos==='top',g=c.createLinearGradient(0,up?0:H,0,up?H*.62:H*.38);g.addColorStop(0,'#000000cc');g.addColorStop(.6,'#00000088');g.addColorStop(1,'#00000000');c.fillStyle=g;c.fillRect(0,0,W,H);up?text(60,H*.48,'#fff','#000000aa'):text(H*.52,H-60,'#fff','#000000aa')}}
+
+// ---------- Интерфейс
+const full=document.createElement('canvas');let blob,url,tick=0;
+function big(){render(full,st.pic,W);const n=++tick;full.toBlob(b=>{if(n!==tick)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=$('big');i.width=W;i.height=H;i.src=url;i.alt=[st.to,st.head,st.body,st.from].filter(Boolean).join(' ')},'image/jpeg',.93)}
+function thumbs(){for(const b of $('pics').children){render(b.firstChild,b.dataset.k,300);b.setAttribute('aria-pressed',b.dataset.k===st.pic)}const ph=!S[st.pic];$('pos').hidden=!ph;$('del').hidden=!ph||!!photo(st.pic)?.gh;for(const b of $('lays').children)b.setAttribute('aria-pressed',b.dataset.k===st.lay);$('ldel').hidden=!st.lay||!!photo(st.lay)?.gh;$('pos').textContent=st.pos==='top'?'Текст вниз':'Текст вверх'}
+function build(){$('pics').replaceChildren(...[...photos.filter(p=>!p.t).map(p=>[p.id,'Свой фон']),...Object.entries(S).map(([k,v])=>[k,v.n])].map(([k,n])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',n);b.append(document.createElement('canvas'));b.onclick=()=>{st.pic=k;upd()};return b}));
+ $('lays').replaceChildren(...photos.filter(p=>p.t).map(p=>{const b=document.createElement('button'),i=document.createElement('img');i.src=p.src;i.alt=p.n||'Свой текст';b.dataset.k=p.id;b.append(i);b.onclick=()=>{st.lay=st.lay===p.id?'':p.id;upd()};return b}))}
+function group(id,o,key,then){$(id).replaceChildren(...Object.entries(o).map(([k,v])=>{const b=document.createElement('button');b.textContent=Array.isArray(v)?v[0]:v;b.dataset.k=k;b.onclick=()=>{st[key]=k;then&&then();upd()};return b}))}
+function pick(t){st.lay='';st.head=t[0];st.body=t[1]}
+function list(){$('txts').replaceChildren(...T[st.lang][st.cat].map(t=>{const b=document.createElement('button'),h=document.createElement('b');h.textContent=t[0];b.append(h,t[1]);b.setAttribute('aria-pressed',!st.lay&&t[0]===st.head&&t[1]===st.body);b.onclick=()=>{pick(t);upd()};return b}))}
+function upd(typing){keep();big();thumbs();list();for(const[i,k]of[['fmt','fmt'],['lang','lang'],['cat','cat'],['font','font']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.k===st[k]);if(typing!==true)for(const i of['to','head','body','from'])$(i).value=st[i]}
+let mt;const say=t=>{$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',6000)};
+group('fmt',FMT,'fmt');group('lang',{uk:'Українська',ru:'Русский'},'lang',()=>{const o=st.lang==='uk'?'ru':'uk';for(const k in T[o]){const i=T[o][k].findIndex(t=>t[0]===st.head&&t[1]===st.body);if(i>=0){pick(T[st.lang][k][i]);break}}});
+group('cat',CATS,'cat');group('font',FONTS,'font');
+let tt;for(const i of['to','head','body','from'])$(i).oninput=e=>{st.lay='';st[i]=e.target.value;clearTimeout(tt);tt=setTimeout(()=>upd(true),180)};
+$('mix').onclick=()=>{const a=Object.keys(S).filter(k=>k!==st.pic),r=x=>x[Math.random()*x.length|0];st.pic=r(a);pick(r(T[st.lang][st.cat]));upd();scrollTo({top:0,behavior:'smooth'})};
+$('only').onclick=()=>{const v=document.createElement('canvas');v.width=W;v.height=H=FMT[st.fmt][1];c=v.getContext('2d');const k=st.pic;if(S[k]){const a=S[k].a();text(a[0],a[1],S[k].i,'')}else st.pos==='top'?text(60,H*.48,'#fff',''):text(H*.52,H-60,'#fff','');v.toBlob(b=>give(b,`tekst-${Date.now()%1e6}.png`),'image/png')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText([st.to,st.head,st.body,st.from].filter(Boolean).join('\n'));say('Текст поздравления скопирован')}catch(e){say('Не получилось скопировать текст')}};
+let dl=null,ready=false;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}ready=true})();
+const own=!window.claude,give=async(b,name)=>{if(own){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return}
+ if(!dl){say(ready?'Нажмите и удерживайте открытку, затем выберите «Сохранить изображение»':'Ещё секунду, загрузка готовится. Нажмите снова');return}
+ try{await dl.save({filename:name,data:b});say('Готово. Откройте файл в загрузках и отправьте в чат')}catch(e){say('Файл не сохранён. Попробуйте ещё раз или удерживайте открытку пальцем')}};
+const fname=()=>`otkrytka-${S[st.pic]?st.pic:'foto'}-${Date.now()%1e6}.jpg`;
+$('save').onclick=()=>{if(blob)give(blob,fname())};
+if(own&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})){$('share').hidden=false;$('copy').hidden=true;$('share').onclick=async()=>{try{await navigator.share({files:[new File([blob],fname(),{type:'image/jpeg'})]})}catch(e){if(e.name!=='AbortError')say('Не получилось отправить. Скачайте открытку')}}}
+$('add').onclick=()=>$('file').click();
+const upload=(f,t)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onerror=()=>say('Этот файл не открылся. Подойдёт PNG, SVG или JPG');i.onload=async()=>{const a=i.width||W,b=i.height||W,s=/svg/.test(f.type)?W/a:Math.min(1,(t?W:1600)/Math.max(a,t?0:b)),v=document.createElement('canvas');v.width=a*s;v.height=b*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);URL.revokeObjectURL(u);const p={id:'ph'+Date.now(),src:v.toDataURL(t?'image/png':'image/jpeg',.82),t:t?1:0};photos.unshift(p);if(!keepPh())say('Добавлено, но память заполнена: после закрытия страницы файл исчезнет');await load(p);st[t?'lay':'pic']=p.id;build();upd()};i.src=u};
+$('file').onchange=e=>{upload(e.target.files[0],0);e.target.value=''};
+$('ladd').onclick=()=>$('lfile').click();$('lfile').onchange=e=>{upload(e.target.files[0],1);e.target.value=''};
+$('ldel').onclick=()=>{photos=photos.filter(p=>p.id!==st.lay);keepPh();st.lay='';build();upd()};
+$('pos').onclick=()=>{st.pos=st.pos==='top'?'bot':'top';upd()};
+$('del').onclick=()=>{photos=photos.filter(p=>p.id!==st.pic);keepPh();st.pic='night';build();upd()};
+build();upd();
+Promise.all([...photos.map(load),...Object.values(FONTS).map(f=>document.fonts.load(`${f[2]} 40px "${f[1]}"`,'Привіт їє'))]).catch(()=>{}).then(()=>{for(const k in bgs)delete bgs[k];upd(true)});
+// На GitHub Pages: файлы из папок fony и teksty появляются сами
+(async()=>{if(!location.hostname.endsWith('.github.io'))return;const user=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||location.hostname;
+ for(const[dir,t]of[['fony',0],['teksty',1]])try{const q=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${dir}`);if(!q.ok)throw q.status;
+  const add=(await q.json()).filter(f=>/\.(png|jpe?g|webp|svg)$/i.test(f.name)).map(f=>({id:'gh:'+dir+'/'+f.name,src:dir+'/'+encodeURIComponent(f.name),n:f.name.replace(/\.\w+$/,''),t,gh:1}));
+  await Promise.all(add.map(load));photos.push(...add.filter(p=>imgs[p.id]))}catch(e){if(e!==404)say('Не удалось прочитать папку '+dir+' на GitHub. Обновите страницу позже')}
+ build();upd(true)})();
+}
+</script></body></html>
