@@ -65,7 +65,7 @@ textarea{min-height:104px;resize:vertical}
 <label><span data-t="head">Заголовок</span><input type="text" id="head" maxlength="60"></label>
 <label><span data-t="body">Текст</span><textarea id="body" maxlength="320"></textarea></label>
 <label><span data-t="from">Підпис</span><input type="text" id="from" maxlength="50"></label>
-<p style="font-weight:700;margin:14px 0 6px" data-t="font">Шрифт</p><div class="row" id="font" role="group" aria-label="Шрифт"></div></section>
+<p style="font-weight:700;margin:14px 0 6px" data-t="font">Шрифт</p><div class="row" id="font" role="group" aria-label="Шрифт"></div><button id="copy" data-t="copy">Скопіювати текст</button></section>
 </div></main>
 <style>
 #bar{position:fixed;inset:auto 0 0;background:var(--bg);box-shadow:0 -3px 16px #0003;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:2}
@@ -74,7 +74,7 @@ textarea{min-height:104px;resize:vertical}
 #msg:empty{display:none}#bar button{padding-inline:12px}
 </style>
 <div id="msg" role="status"></div>
-<div id="bar"><button id="save" data-t="save">Завантажити</button><button id="share" hidden data-t="share">Надіслати</button><button id="mix" data-t="mix">Навмання</button><button id="copy" data-t="copy">Текст</button></div>
+<div id="bar"><button id="save" data-t="save">Завантажити</button><button id="share" data-t="share">Надіслати</button><button id="mix" data-t="mix">Навмання</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2;
@@ -155,7 +155,7 @@ title:['Святкові листівки','Праздничные открыт�
 layer:['Свій текст шаром','Свой текст слоем','Your own text layer'],font:['Шрифт','Шрифт','Font'],to:['Звертання','Обращение','Salutation'],head:['Заголовок','Заголовок','Heading'],body:['Текст','Текст','Message'],from:['Підпис','Подпись','Signature'],
 note:['Потрібне прозоре тло. Шар у пропорціях листівки ляже на неї повністю, інший впишеться в місце для тексту. В SVG переведіть шрифти в криві.','Нужен прозрачный фон. Слой в пропорциях открытки ляжет на неё целиком, другой впишется в место для текста. В SVG переведите шрифты в кривые.','Use a transparent background. A layer with the card’s proportions covers the whole card; any other is fitted into the text area. In SVG files, convert fonts to outlines.'],
 addbg:['Додати своє тло','Добавить свой фон','Add your background'],delbg:['Прибрати це тло','Убрать этот фон','Remove this background'],addl:['Додати PNG або SVG','Добавить PNG или SVG','Add PNG or SVG'],dell:['Прибрати цей шар','Убрать этот слой','Remove this layer'],only:['Завантажити текст без тла','Скачать текст без фона','Download text only'],
-save:['Завантажити','Скачать','Download'],share:['Надіслати','Отправить','Send'],mix:['Навмання','Случайная','Random'],copy:['Текст','Текст','Text'],ph:['Дорога Марино!','Дорогая Марина!','Dear Maryna,'],
+save:['Завантажити','Скачать','Download'],share:['Надіслати','Отправить','Send'],mix:['Навмання','Случайная','Random'],copy:['Скопіювати текст','Скопировать текст','Copy the text'],pasted:['Листівку скопійовано. Вставте її в чат: Ctrl+V або «Вставити»','Открытка скопирована. Вставьте её в чат: Ctrl+V или «Вставить»','Card copied. Paste it into a chat with Ctrl+V or “Paste”'],ph:['Дорога Марино!','Дорогая Марина!','Dear Maryna,'],
 down:['Текст униз','Текст вниз','Text to bottom'],up:['Текст угору','Текст вверх','Text to top'],mybg:['Своє тло','Свой фон','Your background'],mytxt:['Свій текст','Свой текст','Your text'],
 xmas:['Різдво','Рождество','Christmas'],ny:['Новий рік','Новый год','New Year'],fam:['Родині','Семье','Family'],fr:['Друзям','Друзьям','Friends'],work:['Колегам','Коллегам','Colleagues'],short:['Коротко','Коротко','Short'],
 p:['Листівка','Открытка','Card'],q:['Квадрат','Квадрат','Square'],s:['Сторіз','Сторис','Story'],lob:['Lobster','Lobster','Lobster'],cav:['Рукописний','Рукописный','Handwritten'],play:['Класика','Классика','Classic'],nun:['Простий','Простой','Simple'],
@@ -165,7 +165,6 @@ hold:['Натисніть і утримуйте листівку, потім в�
 wait:['Ще секунду, завантаження готується. Натисніть знову','Ещё секунду, загрузка готовится. Нажмите снова','One moment, the download is getting ready. Tap again'],
 done:['Готово. Відкрийте файл у завантаженнях і надішліть у чат','Готово. Откройте файл в загрузках и отправьте в чат','Done. Open the file in your downloads and send it in a chat'],
 nosave:['Файл не збережено. Спробуйте ще раз або утримуйте листівку пальцем','Файл не сохранён. Попробуйте ещё раз или удерживайте открытку пальцем','The file wasn’t saved. Try again, or press and hold the card'],
-noshare:['Не вдалося надіслати. Завантажте листівку','Не получилось отправить. Скачайте открытку','Couldn’t send it. Download the card instead'],
 badfile:['Цей файл не відкрився. Підійде PNG, SVG або JPG','Этот файл не открылся. Подойдёт PNG, SVG или JPG','This file didn’t open. Use a PNG, SVG or JPG'],
 fullmem:['Додано, але пам’ять заповнена: після закриття сторінки файл зникне','Добавлено, но память заполнена: после закрытия страницы файл исчезнет','Added, but storage is full: the file will be gone once you close the page'],
 nogh:['Не вдалося прочитати теку з GitHub. Оновіть сторінку пізніше: ','Не удалось прочитать папку с GitHub. Обновите страницу позже: ','Couldn’t read a GitHub folder. Refresh the page later: ']},
@@ -320,7 +319,11 @@ const own=!window.claude,give=async(b,name)=>{if(own){const a=document.createEle
  try{await dl.save({filename:name,data:b});say(t('done'))}catch(e){say(t('nosave'))}};
 const fname=()=>`otkrytka-${S[st.pic]?st.pic:'foto'}-${Date.now()%1e6}.jpg`;
 $('save').onclick=()=>{if(blob)give(blob,fname())};
-if(own&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})){$('share').hidden=false;$('copy').hidden=true;$('share').onclick=async()=>{try{await navigator.share({files:[new File([blob],fname(),{type:'image/jpeg'})]})}catch(e){if(e.name!=='AbortError')say(t('noshare'))}}}
+// Отправка: меню «Поделиться», иначе картинка в буфер обмена, иначе скачивание
+$('share').onclick=async()=>{if(!blob)return;const f=new File([blob],fname(),{type:'image/jpeg'});
+ if(own&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise((ok,no)=>full.toBlob(b=>b?ok(b):no(),'image/png'))})]);say(t('pasted'))}
+ catch(e){await give(blob,f.name);if(own)say(t('done'))}};
 $('add').onclick=()=>$('file').click();
 const upload=(f,t)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onerror=()=>say(t('badfile'));i.onload=async()=>{const a=i.width||W,b=i.height||W,s=/svg/.test(f.type)?W/a:Math.min(1,(t?W:1600)/Math.max(a,t?0:b)),v=document.createElement('canvas');v.width=a*s;v.height=b*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);URL.revokeObjectURL(u);const p={id:'ph'+Date.now(),src:v.toDataURL(t?'image/png':'image/jpeg',.82),t:t?1:0};photos.unshift(p);if(!keepPh())say(t('fullmem'));await load(p);st[t?'lay':'pic']=p.id;build();upd()};i.src=u};
 $('file').onchange=e=>{upload(e.target.files[0],0);e.target.value=''};
