@@ -69,7 +69,7 @@ textarea{min-height:104px;resize:vertical}
 </div></main>
 <style>
 #bar{position:fixed;inset:auto 0 0;background:var(--bg);box-shadow:0 -3px 16px #0003;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:2}
-#save,#share{background:var(--red);color:#fff;flex:0 1 220px}#share{background:var(--on);color:var(--ont)}#bar button{flex-shrink:0}#save,#share{flex-basis:auto;flex-grow:1;max-width:260px}@media(max-width:430px){#top #lang{flex-wrap:nowrap;gap:6px}#lang button{padding-inline:10px;font-size:15px}#bar{padding-inline:10px;gap:6px}#bar button{padding-inline:8px;font-size:15px}}
+#save,#share{background:var(--red);color:#fff;flex:0 1 220px}#share{background:var(--on);color:var(--ont)}a#share{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:8px 12px;font-weight:700;text-decoration:none}#bar button{flex-shrink:0}#save,#share{flex-basis:auto;flex-grow:1;max-width:260px}@media(max-width:430px){#top #lang{flex-wrap:nowrap;gap:6px}#lang button{padding-inline:10px;font-size:15px}#bar{padding-inline:10px;gap:6px}#bar button,#bar a{padding-inline:8px;font-size:15px}}
 #msg{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:440px;background:#0f4a3c;color:#fff;border-radius:12px;padding:12px 16px;z-index:3;text-align:center}
 #msg:empty{display:none}#bar button{padding-inline:12px}
 </style>
@@ -160,6 +160,7 @@ down:['Текст униз','Текст вниз','Text to bottom'],up:['Тек�
 xmas:['Різдво','Рождество','Christmas'],ny:['Новий рік','Новый год','New Year'],fam:['Родині','Семье','Family'],fr:['Друзям','Друзьям','Friends'],work:['Колегам','Коллегам','Colleagues'],short:['Коротко','Коротко','Short'],
 p:['Листівка','Открытка','Card'],q:['Квадрат','Квадрат','Square'],s:['Сторіз','Сторис','Story'],lob:['Lobster','Lobster','Lobster'],cav:['Рукописний','Рукописный','Handwritten'],play:['Класика','Классика','Classic'],nun:['Простий','Простой','Simple'],
 night:['Зимова ніч','Зимняя ночь','Winter night'],tree:['Ялинка','Ёлка','Christmas tree'],balls:['Кульки','Шары','Baubles'],carp:['Карпати','Карпаты','Carpathians'],candle:['Свічка біля вікна','Свеча у окна','Candle in the window'],man:['Сніговик','Снеговик','Snowman'],emb:['Вишиванка','Вышиванка','Embroidery'],cocoa:['Какао','Какао','Cocoa'],wine:['Келихи','Бокалы','Glasses'],gifts:['Подарунки','Подарки','Gifts'],tang:['Мандарини','Мандарины','Tangerines'],church:['Церква в Карпатах','Церковь в Карпатах','Carpathian church'],town:['Засніжене місто','Заснеженный город','Snowy town'],lamp:['Ліхтар','Фонарь','Lantern'],wreath:['Вінок','Венок','Wreath'],lights:['Гірлянда','Гирлянда','String lights'],owl:['Сова','Сова','Owl'],mitt:['Рукавички','Варежки','Mittens'],cat:['Кіт','Кот','Cat'],more:['Показати всі','Показать все','Show all'],less:['Згорнути','Свернуть','Show fewer'],gold:['Золоте сяйво','Золотое сияние','Golden glow'],spark:['Золоті іскри','Золотые искры','Golden sparks'],clock:['Північ','Полночь','Midnight'],blue:['Синє сяйво','Синее сияние','Blue glow'],lace:['Золоті сніжинки','Золотые снежинки','Golden snowflakes'],silver:['Срібло','Серебро','Silver'],conf:['Конфеті','Конфетти','Confetti'],gball:['Золоті кульки','Золотые шары','Golden baubles'],fire:['Салют','Салют','Fireworks'],stick:['Бенгальський вогонь','Бенгальский огонь','Sparkler'],bot:['Золоті гілочки','Золотые веточки','Golden sprigs'],lines:['Контурні кульки','Контурные шары','Line-art baubles'],pearl:['Перли й хвоя','Жемчуг и хвоя','Pearls and pine'],globe:['Снігова куля','Снежный шар','Snow globe'],ftree:['Ялинка зі сніжинок','Ёлка из снежинок','Snowflake tree'],retro:['Ретроіграшки','Ретроигрушки','Vintage ornaments'],poins:['Пуансетія','Пуансеттия','Poinsettia'],socks:['Камін','Камин','Fireplace'],candy:['Льодяники','Леденцы','Candy canes'],water:['Акварельний ліс','Акварельный лес','Watercolour forest'],birds:['Снігурі','Снегири','Bullfinches'],
+nomenu:['Цей браузер не вміє передавати картинки в месенджери, тому листівку завантажено. Щоб надсилати одразу, відкрийте сайт у Chrome','Этот браузер не умеет передавать картинки в мессенджеры, поэтому открытка скачана. Чтобы отправлять сразу, откройте сайт в Chrome','This browser can’t pass pictures to messengers, so the card was downloaded. To send it directly, open the site in Chrome'],came:['Ваша листівка тут. Натисніть «Надіслати» й оберіть чат','Ваша открытка здесь. Нажмите «Отправить» и выберите чат','Your card is here. Tap “Send” and pick a chat'],
 copied:['Текст привітання скопійовано','Текст поздравления скопирован','Greeting text copied'],nocopy:['Не вдалося скопіювати текст','Не получилось скопировать текст','Couldn’t copy the text'],
 hold:['Натисніть і утримуйте листівку, потім виберіть «Зберегти зображення»','Нажмите и удерживайте открытку, затем выберите «Сохранить изображение»','Press and hold the card, then choose “Save image”'],
 wait:['Ще секунду, завантаження готується. Натисніть знову','Ещё секунду, загрузка готовится. Нажмите снова','One moment, the download is getting ready. Tap again'],
@@ -273,6 +274,8 @@ const ORDER='night gold cat bot tree blue emb globe retro lines town poins gball
 // ---------- Состояние
 let st={pic:'night',fmt:'p',lang:'uk',cat:'ny',font:'lob',to:'',head:T.uk.ny[0][0],body:T.uk.ny[0][1],from:'',pos:'bot',lay:''},photos=[];
 try{st={...st,...JSON.parse(localStorage.getItem('cards.st')||'{}')};photos=JSON.parse(localStorage.getItem('cards.ph')||'[]')}catch(e){}
+// открытка, переданная ссылкой со страницы в Claude
+let came=false;if(location.hash.startsWith('#c='))try{const d=JSON.parse(decodeURIComponent(location.hash.slice(3)));for(const[k,o]of[['pic',S],['fmt',FMT],['cat',CATS],['font',FONTS],['lang',{uk:1,ru:1,en:1}]])if(Object.hasOwn(o,d[k]))st[k]=d[k];for(const k of['to','head','body','from'])if(typeof d[k]==='string')st[k]=d[k].slice(0,320);st.lay='';came=true;history.replaceState(null,'',location.pathname)}catch(e){}
 const keep=()=>{try{localStorage.setItem('cards.st',JSON.stringify(st))}catch(e){}};
 const keepPh=()=>{try{localStorage.setItem('cards.ph',JSON.stringify(photos.filter(p=>!p.gh)));return 1}catch(e){return 0}};
 const imgs={},load=p=>new Promise(r=>{const i=new Image;i.onload=()=>{imgs[p.id]=i;r()};i.onerror=r;i.src=p.src});
@@ -320,10 +323,14 @@ const own=!window.claude,give=async(b,name)=>{if(own){const a=document.createEle
 const fname=()=>`otkrytka-${S[st.pic]?st.pic:'foto'}-${Date.now()%1e6}.jpg`;
 $('save').onclick=()=>{if(blob)give(blob,fname())};
 // Отправка: меню «Поделиться», иначе картинка в буфер обмена, иначе скачивание
-$('share').onclick=async()=>{if(!blob)return;const f=new File([blob],fname(),{type:'image/jpeg'});
+const SITE='https://gsergdev-des.github.io/otkrytki/';
+if(!own){const a=document.createElement('a');a.id='share';a.dataset.t='share';a.textContent=t('share');a.target='_blank';a.rel='noopener';$('share').replaceWith(a);
+ a.onclick=e=>{if(!S[st.pic]||st.lay){e.preventDefault();if(blob)give(blob,fname());return}const{pic,fmt,cat,font,lang,to,head,body,from}=st;a.href=SITE+'#c='+encodeURIComponent(JSON.stringify({pic,fmt,cat,font,lang,to,head,body,from}))};a.href=SITE}
+else $('share').onclick=async()=>{if(!blob)return;const f=new File([blob],fname(),{type:'image/jpeg'});
  if(own&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise((ok,no)=>full.toBlob(b=>b?ok(b):no(),'image/png'))})]);say(t('pasted'))}
- catch(e){await give(blob,f.name);if(own)say(t('done'))}};
+ catch(e){await give(blob,f.name);say(t('nomenu'))}};
+if(came)say(t('came'));
 $('add').onclick=()=>$('file').click();
 const upload=(f,t)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onerror=()=>say(t('badfile'));i.onload=async()=>{const a=i.width||W,b=i.height||W,s=/svg/.test(f.type)?W/a:Math.min(1,(t?W:1600)/Math.max(a,t?0:b)),v=document.createElement('canvas');v.width=a*s;v.height=b*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);URL.revokeObjectURL(u);const p={id:'ph'+Date.now(),src:v.toDataURL(t?'image/png':'image/jpeg',.82),t:t?1:0};photos.unshift(p);if(!keepPh())say(t('fullmem'));await load(p);st[t?'lay':'pic']=p.id;build();upd()};i.src=u};
 $('file').onchange=e=>{upload(e.target.files[0],0);e.target.value=''};
