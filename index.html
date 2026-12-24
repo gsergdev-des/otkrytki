@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Праздничные открытки</title>
-<meta name="claude:search" content="Конструктор новогодних и рождественских открыток: человек выбирает рисунок и поздравление на украинском, русском или английском либо накладывает свой прозрачный текст PNG или SVG на фон, добавляет имя и подпись и скачивает картинку для мессенджера. Красная шапка с крупной открыткой, ниже сетка рисунков и список текстов. Greeting card maker, Christmas and New Year cards.">
+<title>Святкові листівки</title>
+<meta name="claude:search" content="Конструктор новорічних і різдвяних листівок: людина обирає малюнок і привітання українською, російською чи англійською або накладає власний прозорий текст PNG чи SVG на тло, додає ім’я та підпис і завантажує картинку для месенджера. Червона шапка з великою листівкою, нижче сітка малюнків і список текстів. Greeting card maker, Christmas and New Year cards.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lobster&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0c10);--ink:light-dark(#2a1216,#fbeeee);--soft:light-dark(#f9e9e8,#3a181e);--red:#ad1a2b;--on:light-dark(#0f4a3c,#8fdcc0);--ont:light-dark(#fff,#08251d);--mute:light-dark(#6d4a4e,#d3b0b3)}
@@ -28,8 +28,8 @@ h1{font:400 clamp(32px,7vw,46px)/1.05 Lobster,Georgia,serif;margin:0 0 14px}
 section{margin-bottom:32px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#top{position:sticky;top:0;height:calc(100vh - 72px);align-self:start}#side{margin:0}}
 </style>
-<main><div id="top"><h1>Праздничные открытки</h1>
-<img id="big" alt="Выбранная открытка" width="1080" height="1350" style="width:auto;height:auto">
+<main><div id="top"><h1>Святкові листівки</h1>
+<img id="big" alt="Обрана листівка" width="1080" height="1350" style="width:auto;height:auto">
 <div class="row" id="fmt" role="group" aria-label="Формат"></div></div>
 <div id="side">
 <style>
@@ -40,41 +40,41 @@ section{margin-bottom:32px}
 #pics button[aria-pressed=true]{box-shadow:0 0 0 4px var(--on)}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
 </style>
-<section><h2>Картинка</h2><div id="pics"></div>
+<section><h2>Малюнок</h2><div id="pics"></div>
 <input type="file" id="file" accept="image/*" hidden>
-<div class="row" style="margin:12px 0 0"><button id="add">Добавить свой фон</button><button id="pos" hidden></button><button id="del" hidden>Убрать этот фон</button></div></section>
+<div class="row" style="margin:12px 0 0"><button id="add">Додати своє тло</button><button id="pos" hidden></button><button id="del" hidden>Прибрати це тло</button></div></section>
 <style>
 #txts{display:grid;gap:8px}#txts button{text-align:start;font-weight:500;padding:12px 14px;line-height:1.4}#txts b{display:block}
 label{display:block;font-weight:700;margin:12px 0 0}
 input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:11px 13px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);font-size:16px;font-weight:500}
 textarea{min-height:104px;resize:vertical}
 </style>
-<section><h2>Поздравление</h2><div class="row" id="lang" role="group" aria-label="Язык"></div><div class="row" id="cat" role="group" aria-label="Тема"></div><div id="txts"></div>
+<section><h2>Привітання</h2><div class="row" id="lang" role="group" aria-label="Мова"></div><div class="row" id="cat" role="group" aria-label="Тема"></div><div id="txts"></div>
 <style>#lays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}#lays:empty{display:none}#lays button{padding:8px;aspect-ratio:1;background:#7c8794}#lays button[aria-pressed=true]{background:#4c5a69;box-shadow:0 0 0 4px var(--on)}#lays img{width:100%;height:100%;object-fit:contain;display:block}</style>
-<h2 style="margin-top:28px">Свой текст слоем</h2><div id="lays"></div>
+<h2 style="margin-top:28px">Свій текст шаром</h2><div id="lays"></div>
 <input type="file" id="lfile" accept="image/png,image/svg+xml,image/webp" hidden>
-<div class="row" style="margin:0"><button id="ladd">Добавить PNG или SVG</button><button id="ldel" hidden>Убрать этот слой</button><button id="only">Скачать текст без фона</button></div>
-<p class="note">Нужен прозрачный фон. Слой в пропорциях открытки ляжет на неё целиком, другой впишется в место для текста. В SVG переведите шрифты в кривые.</p></section>
-<section><h2>Сделать личной</h2>
-<label>Обращение<input type="text" id="to" maxlength="40" placeholder="Дорога Марино!"></label>
+<div class="row" style="margin:0"><button id="ladd">Додати PNG або SVG</button><button id="ldel" hidden>Прибрати цей шар</button><button id="only">Завантажити текст без тла</button></div>
+<p class="note">Потрібне прозоре тло. Шар у пропорціях листівки ляже на неї повністю, інший впишеться в місце для тексту. В SVG переведіть шрифти в криві.</p></section>
+<section><h2>Зробити особистою</h2>
+<label>Звертання<input type="text" id="to" maxlength="40" placeholder="Дорога Марино!"></label>
 <label>Заголовок<input type="text" id="head" maxlength="60"></label>
 <label>Текст<textarea id="body" maxlength="320"></textarea></label>
-<label>Подпись<input type="text" id="from" maxlength="50"></label>
+<label>Підпис<input type="text" id="from" maxlength="50"></label>
 <p style="font-weight:700;margin:14px 0 6px">Шрифт</p><div class="row" id="font" role="group" aria-label="Шрифт"></div></section>
 </div></main>
 <style>
 #bar{position:fixed;inset:auto 0 0;background:var(--bg);box-shadow:0 -3px 16px #0003;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:2}
-#save,#share{background:var(--red);color:#fff;flex:0 1 220px}#share{background:var(--on);color:var(--ont)}#bar button{flex-shrink:0}#save{flex-basis:auto;flex-grow:1;max-width:260px}
+#save,#share{background:var(--red);color:#fff;flex:0 1 220px}#share{background:var(--on);color:var(--ont)}#bar button{flex-shrink:0}#save,#share{flex-basis:auto;flex-grow:1;max-width:260px}@media(max-width:430px){#bar{padding-inline:10px;gap:6px}#bar button{padding-inline:8px;font-size:15px}}
 #msg{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:440px;background:#0f4a3c;color:#fff;border-radius:12px;padding:12px 16px;z-index:3;text-align:center}
 #msg:empty{display:none}#bar button{padding-inline:12px}
 </style>
 <div id="msg" role="status"></div>
-<div id="bar"><button id="save">Скачать</button><button id="share" hidden>Отправить</button><button id="mix">Случайная</button><button id="copy">Текст</button></div>
+<div id="bar"><button id="save">Завантажити</button><button id="share" hidden>Надіслати</button><button id="mix">Навмання</button><button id="copy">Текст</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2;
 // ---------- Тексты: [заголовок, поздравление]
-const CATS={xmas:'Рождество',ny:'Новый год',fam:'Семье',fr:'Друзьям',work:'Коллегам',short:'Коротко'};
+const CATS={xmas:'Різдво',ny:'Новий рік',fam:'Родині',fr:'Друзям',work:'Колегам',short:'Коротко'};
 const T={uk:{
 xmas:[['З Різдвом!','Нехай у домі буде тепло, за столом — усі свої, а на серці — спокій і світло.'],
 ['Христос народився!','Славімо Його! Миру вашій родині, здоров’я кожному й віри, що додає сили.'],
@@ -141,8 +141,8 @@ work:[['Season’s greetings!','Thank you for working with us. May the new year 
 ['Happy New Year!','We value your trust and partnership. Wishing you peace, growth and every success in business.'],
 ['Happy holidays, team!','May the deadlines be realistic, the coffee hot and the days off truly off.']],
 short:[['Merry Christmas!','Warmth, peace and love.'],['Happy New Year!','Health, joy and peace!'],['Happy holidays!','May all be well.'],['Enjoy the holidays!','Big hugs!']]}};
-const FONTS={lob:['Lobster','Lobster',400,1],cav:['Рукописный','Caveat',700,1.2],play:['Классика','Playfair Display',700,.92],nun:['Простой','Nunito',800,.88]};
-const FMT={p:['Открытка',1350],q:['Квадрат',1080],s:['Сторис',1920]};
+const FONTS={lob:['Lobster','Lobster',400,1],cav:['Рукописний','Caveat',700,1.2],play:['Класика','Playfair Display',700,.92],nun:['Простий','Nunito',800,.88]};
+const FMT={p:['Листівка',1350],q:['Квадрат',1080],s:['Сторіз',1920]};
 const W=1080;
 
 // ---------- Помощники рисования
@@ -180,18 +180,18 @@ const rosette=(x,y,p)=>{for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){const a=Mat
 
 // ---------- Картинки: рисунок r(), зона текста a() -> [верх, низ], цвет
 const S={
-night:{n:'Зимняя ночь',i:'#fff',a:()=>[70,H-600],r(){sky('#0b1d47','#234a8a','#6f8fc4');for(let i=0;i<90;i++)circ(R()*W,R()*H*.7,1+R()*3,'#ffffffcc');glow(890,H-640,190,'#fff3c4aa');circ(890,H-640,62,'#fff6d6');hill(H-400,45,5,1,'#8ea9d6');for(const[x,h]of[[60,250],[210,190],[640,210],[1010,270]])fir(x,H-350,h,'#3f6797','#33557f');hill(H-300,40,6,3,'#c3d4ef');house(430,H-230,1.15);fir(170,H-150,390,'#1f5a55','#17463f','#fff');fir(880,H-130,450,'#1f5a55','#17463f','#fff');hill(H-160,28,5,.4,'#f4f8ff');snow(110)}},
-tree:{n:'Ёлка',i:'#fff3dc',a:()=>[45,H-765],r(){sky('#7f1020','#b3202f');for(let i=0;i<40;i++)star(R()*W,R()*H,6+R()*10,'#ffffff22',4,.3);glow(540,H-330,520,'#ffb45a66');hill(H-110,14,5,1,'#fff');gift(180,H-70,170,130,'#f0b63f','#d1942a','#fff');fir(540,H-80,640,'#1c7452','#125a3f');for(let q=0;q<4;q++)for(let i=0;i<=8;i++){const w=175-q*34,x=540-w+i*w/4,y=H-175-q*128+Math.sin(i/8*Math.PI)*34;circ(x,y,20,'#ffd76b44');circ(x,y,9,['#ffe08a','#ff6b5e','#8fd6ff'][i%3])}star(540,H-690,58,'#ffd35a');gift(715,H-65,150,170,'#3b7fc0','#2c669f','#ffe08a');snow(70)}},
-balls:{n:'Шары',i:'#7c1322',a:()=>[600,H-60],r(){sky('#fff6ea','#fbdcd0');for(const[x,a,l]of[[-20,.35,420],[120,.9,300],[360,.5,330],[600,2.6,300],[760,1.2,260],[1100,2.75,430],[960,2.1,320]])twig(x,-10,a,l);ball(210,420,100,'#d92b3a','#a81626',90);ball(470,300,78,'#e9b13d','#c78c22',60);ball(690,470,92,'#1d7a5a','#125a41',60);ball(910,330,108,'#d92b3a','#a81626',60);star(470,300,34,'#fff3cf',6,.4);star(210,420,46,'#fff3cf',8,.4);star(910,330,48,'#fff3cf',8,.4);snow(60,'#ffffff',9)}},
-carp:{n:'Карпаты',i:'#4a1c45',a:()=>[70,H-690],r(){sky('#ffd9b0','#ffb3a0','#f08fa0');glow(700,H-560,330,'#fff4c8ee');circ(700,H-540,78,'#fff4cf');poly('#cf86a8',0,H-420,170,H-590,330,H-480,520,H-660,740,H-470,900,H-600,W,H-500,W,H,0,H);poly('#ffe9ea',520,H-660,440,H-588,490,H-596,520,H-560,560,H-590,596,H-594);poly('#ffe9ea',170,H-590,112,H-530,160,H-545,190,H-528,226,H-552);hill(H-390,48,7,2,'#9f5f94');hill(H-300,46,6,.2,'#6d437f');for(let i=0;i<16;i++)fir(i*72+R()*30,H-230+R()*25,110+R()*70,'#4a3069','#3d2659');hill(H-200,34,5,2.4,'#f7e4ee');house(760,H-150,.95);fir(130,H-60,360,'#2f2550','#251c42','#fbeef5');fir(985,H-40,300,'#2f2550','#251c42','#fbeef5');hill(H-80,16,6,1,'#fff7fa');snow(50)}},
-candle:{n:'Свеча у окна',i:'#ffe9c2',a:()=>[70,H-640],r(){sky('#3a1626','#5c2430');box(150,H-600,780,490,'#1b3563',[260,260,0,0]);c.save();c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.clip();for(let i=0;i<60;i++)circ(150+R()*780,H-600+R()*480,2+R()*5,'#ffffffbb');hill(H-190,24,8,1,'#9fb8e0');fir(270,H-150,210,'#2b5078','#234466','#dbe7fa');fir(820,H-150,260,'#2b5078','#234466','#dbe7fa');c.restore();c.strokeStyle='#8a4a34';c.lineWidth=22;c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.stroke();line('#8a4a34',14,540,H-600,540,H-110);line('#8a4a34',14,150,H-340,930,H-340);box(90,H-120,900,40,'#a65b3f',8);box(90,H-88,900,14,'#7a3f2c');glow(540,H-385,360,'#ffc65acc');box(490,H-320,100,205,'#fff1d6',10);box(562,H-320,28,205,'#ecd3ab',10);line('#40211a',6,540,H-320,540,H-345);c.fillStyle='#ffb02e';c.beginPath();c.moveTo(540,H-450);c.quadraticCurveTo(590,H-360,540,H-335);c.quadraticCurveTo(490,H-360,540,H-450);c.fill();ell(540,H-362,14,24,'#fff6d0');twig(480,H-112,3.05,270);twig(600,H-112,.08,270);circ(420,H-120,22,'#d92b3a');circ(665,H-118,22,'#d92b3a');circ(700,H-134,18,'#d92b3a')}},
-man:{n:'Снеговик',i:'#133a63',a:()=>[50,H-700],r(){sky('#9fd4f2','#dff2fb');hill(H-260,50,5,2,'#c5e3f3');fir(130,H-170,360,'#2c8064','#216650','#fff');fir(960,H-150,420,'#2c8064','#216650','#fff');hill(H-160,26,5,0,'#fff');ell(560,H-70,220,24,'#b9d8ea');line('#6b4430',14,400,H-330,270,H-440);line('#6b4430',9,310,H-405,262,H-392);line('#6b4430',14,680,H-330,815,H-420);circ(540,H-190,140,'#d5e8f3');circ(532,H-196,133,'#fff');circ(540,H-360,104,'#d5e8f3');circ(533,H-365,98,'#fff');circ(540,H-500,80,'#d5e8f3');circ(534,H-503,75,'#fff');circ(512,H-515,9,'#222');circ(566,H-515,9,'#222');poly('#ef7d22',538,H-500,640,H-478,538,H-474);c.strokeStyle='#222';c.lineWidth=6;c.beginPath();c.arc(538,H-478,38,.5,2.4);c.stroke();for(const y of[390,345,300])circ(540,H-y,10,'#222');c.strokeStyle='#d92b3a';c.lineWidth=36;c.beginPath();c.arc(540,H-520,96,.65,2.5);c.stroke();box(590,H-450,38,130,'#b81d2c',8);box(455,H-574,170,26,'#1f2f52',10);box(480,H-680,120,112,'#1f2f52',10);box(480,H-600,120,24,'#d92b3a');snow(90)}},
-emb:{n:'Вышиванка',i:'#8f1420',a:()=>[330,H-330],r(){sky('#fffdf8','#f8f1e6');c.strokeStyle='#e9dfcf';c.lineWidth=1;c.beginPath();for(let i=0;i<W;i+=12){c.moveTo(i,0);c.lineTo(i,H)}for(let i=0;i<H;i+=12){c.moveTo(0,i);c.lineTo(W,i)}c.stroke();for(const y of[160,H-160]){for(let i=0;i<5;i++)rosette(108+i*216,y,12);for(const d of[-126,126])for(let x=0;x<90;x++){const z=Math.abs(x%8-4);c.fillStyle='#c21a27';c.fillRect(x*12+1,y+d+z*6*(d>0?1:-1)-5,10,10);if(z===4){c.fillStyle='#1c1c20';c.fillRect(x*12+1,y+d-5,10,10)}}}}},
+night:{n:'Зимова ніч',i:'#fff',a:()=>[70,H-600],r(){sky('#0b1d47','#234a8a','#6f8fc4');for(let i=0;i<90;i++)circ(R()*W,R()*H*.7,1+R()*3,'#ffffffcc');glow(890,H-640,190,'#fff3c4aa');circ(890,H-640,62,'#fff6d6');hill(H-400,45,5,1,'#8ea9d6');for(const[x,h]of[[60,250],[210,190],[640,210],[1010,270]])fir(x,H-350,h,'#3f6797','#33557f');hill(H-300,40,6,3,'#c3d4ef');house(430,H-230,1.15);fir(170,H-150,390,'#1f5a55','#17463f','#fff');fir(880,H-130,450,'#1f5a55','#17463f','#fff');hill(H-160,28,5,.4,'#f4f8ff');snow(110)}},
+tree:{n:'Ялинка',i:'#fff3dc',a:()=>[45,H-765],r(){sky('#7f1020','#b3202f');for(let i=0;i<40;i++)star(R()*W,R()*H,6+R()*10,'#ffffff22',4,.3);glow(540,H-330,520,'#ffb45a66');hill(H-110,14,5,1,'#fff');gift(180,H-70,170,130,'#f0b63f','#d1942a','#fff');fir(540,H-80,640,'#1c7452','#125a3f');for(let q=0;q<4;q++)for(let i=0;i<=8;i++){const w=175-q*34,x=540-w+i*w/4,y=H-175-q*128+Math.sin(i/8*Math.PI)*34;circ(x,y,20,'#ffd76b44');circ(x,y,9,['#ffe08a','#ff6b5e','#8fd6ff'][i%3])}star(540,H-690,58,'#ffd35a');gift(715,H-65,150,170,'#3b7fc0','#2c669f','#ffe08a');snow(70)}},
+balls:{n:'Кульки',i:'#7c1322',a:()=>[600,H-60],r(){sky('#fff6ea','#fbdcd0');for(const[x,a,l]of[[-20,.35,420],[120,.9,300],[360,.5,330],[600,2.6,300],[760,1.2,260],[1100,2.75,430],[960,2.1,320]])twig(x,-10,a,l);ball(210,420,100,'#d92b3a','#a81626',90);ball(470,300,78,'#e9b13d','#c78c22',60);ball(690,470,92,'#1d7a5a','#125a41',60);ball(910,330,108,'#d92b3a','#a81626',60);star(470,300,34,'#fff3cf',6,.4);star(210,420,46,'#fff3cf',8,.4);star(910,330,48,'#fff3cf',8,.4);snow(60,'#ffffff',9)}},
+carp:{n:'Карпати',i:'#4a1c45',a:()=>[70,H-690],r(){sky('#ffd9b0','#ffb3a0','#f08fa0');glow(700,H-560,330,'#fff4c8ee');circ(700,H-540,78,'#fff4cf');poly('#cf86a8',0,H-420,170,H-590,330,H-480,520,H-660,740,H-470,900,H-600,W,H-500,W,H,0,H);poly('#ffe9ea',520,H-660,440,H-588,490,H-596,520,H-560,560,H-590,596,H-594);poly('#ffe9ea',170,H-590,112,H-530,160,H-545,190,H-528,226,H-552);hill(H-390,48,7,2,'#9f5f94');hill(H-300,46,6,.2,'#6d437f');for(let i=0;i<16;i++)fir(i*72+R()*30,H-230+R()*25,110+R()*70,'#4a3069','#3d2659');hill(H-200,34,5,2.4,'#f7e4ee');house(760,H-150,.95);fir(130,H-60,360,'#2f2550','#251c42','#fbeef5');fir(985,H-40,300,'#2f2550','#251c42','#fbeef5');hill(H-80,16,6,1,'#fff7fa');snow(50)}},
+candle:{n:'Свічка біля вікна',i:'#ffe9c2',a:()=>[70,H-640],r(){sky('#3a1626','#5c2430');box(150,H-600,780,490,'#1b3563',[260,260,0,0]);c.save();c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.clip();for(let i=0;i<60;i++)circ(150+R()*780,H-600+R()*480,2+R()*5,'#ffffffbb');hill(H-190,24,8,1,'#9fb8e0');fir(270,H-150,210,'#2b5078','#234466','#dbe7fa');fir(820,H-150,260,'#2b5078','#234466','#dbe7fa');c.restore();c.strokeStyle='#8a4a34';c.lineWidth=22;c.beginPath();c.roundRect(150,H-600,780,490,[260,260,0,0]);c.stroke();line('#8a4a34',14,540,H-600,540,H-110);line('#8a4a34',14,150,H-340,930,H-340);box(90,H-120,900,40,'#a65b3f',8);box(90,H-88,900,14,'#7a3f2c');glow(540,H-385,360,'#ffc65acc');box(490,H-320,100,205,'#fff1d6',10);box(562,H-320,28,205,'#ecd3ab',10);line('#40211a',6,540,H-320,540,H-345);c.fillStyle='#ffb02e';c.beginPath();c.moveTo(540,H-450);c.quadraticCurveTo(590,H-360,540,H-335);c.quadraticCurveTo(490,H-360,540,H-450);c.fill();ell(540,H-362,14,24,'#fff6d0');twig(480,H-112,3.05,270);twig(600,H-112,.08,270);circ(420,H-120,22,'#d92b3a');circ(665,H-118,22,'#d92b3a');circ(700,H-134,18,'#d92b3a')}},
+man:{n:'Сніговик',i:'#133a63',a:()=>[50,H-700],r(){sky('#9fd4f2','#dff2fb');hill(H-260,50,5,2,'#c5e3f3');fir(130,H-170,360,'#2c8064','#216650','#fff');fir(960,H-150,420,'#2c8064','#216650','#fff');hill(H-160,26,5,0,'#fff');ell(560,H-70,220,24,'#b9d8ea');line('#6b4430',14,400,H-330,270,H-440);line('#6b4430',9,310,H-405,262,H-392);line('#6b4430',14,680,H-330,815,H-420);circ(540,H-190,140,'#d5e8f3');circ(532,H-196,133,'#fff');circ(540,H-360,104,'#d5e8f3');circ(533,H-365,98,'#fff');circ(540,H-500,80,'#d5e8f3');circ(534,H-503,75,'#fff');circ(512,H-515,9,'#222');circ(566,H-515,9,'#222');poly('#ef7d22',538,H-500,640,H-478,538,H-474);c.strokeStyle='#222';c.lineWidth=6;c.beginPath();c.arc(538,H-478,38,.5,2.4);c.stroke();for(const y of[390,345,300])circ(540,H-y,10,'#222');c.strokeStyle='#d92b3a';c.lineWidth=36;c.beginPath();c.arc(540,H-520,96,.65,2.5);c.stroke();box(590,H-450,38,130,'#b81d2c',8);box(455,H-574,170,26,'#1f2f52',10);box(480,H-680,120,112,'#1f2f52',10);box(480,H-600,120,24,'#d92b3a');snow(90)}},
+emb:{n:'Вишиванка',i:'#8f1420',a:()=>[330,H-330],r(){sky('#fffdf8','#f8f1e6');c.strokeStyle='#e9dfcf';c.lineWidth=1;c.beginPath();for(let i=0;i<W;i+=12){c.moveTo(i,0);c.lineTo(i,H)}for(let i=0;i<H;i+=12){c.moveTo(0,i);c.lineTo(W,i)}c.stroke();for(const y of[160,H-160]){for(let i=0;i<5;i++)rosette(108+i*216,y,12);for(const d of[-126,126])for(let x=0;x<90;x++){const z=Math.abs(x%8-4);c.fillStyle='#c21a27';c.fillRect(x*12+1,y+d+z*6*(d>0?1:-1)-5,10,10);if(z===4){c.fillStyle='#1c1c20';c.fillRect(x*12+1,y+d-5,10,10)}}}}},
 cocoa:{n:'Какао',i:'#fff0dc',a:()=>[70,H-600],r(){sky('#0f4a4a','#1c6b62');for(let i=0;i<22;i++)star(R()*W,R()*(H-300),10+R()*20,'#ffffff20',6,.3);box(0,H-170,W,170,'#9a5a38');box(0,H-170,W,16,'#b87248');glow(520,H-420,330,'#ffd9a055');for(const x of[450,540,620])line('#ffffff44',14,x,H-430,x+50,H-490,x,H-545);cup(520,H-90);line('#fff',30,880,H-70,880,H-250);c.save();c.lineWidth=30;c.strokeStyle='#fff';c.beginPath();c.arc(835,H-250,45,Math.PI,TAU);c.stroke();c.setLineDash([24,24]);c.lineCap='butt';c.strokeStyle='#d92b3a';c.beginPath();c.moveTo(880,H-60);c.lineTo(880,H-250);c.arc(835,H-250,45,0,Math.PI,true);c.stroke();c.restore();star(190,H-80,90,'#c47a3d');star(190,H-88,80,'#dd9650');for(let i=0;i<5;i++){const a=i*TAU/5-Math.PI/2;circ(190+Math.cos(a)*50,H-88+Math.sin(a)*50,8,'#fff')}snow(40,'#ffffff',4)}},
-wine:{n:'Бокалы',i:'#fff1c9',a:()=>[70,H-680],r(){sky('#1d1038','#4a1f55','#8a3560');for(let i=0;i<46;i++){c.globalAlpha=.1+R()*.25;circ(R()*W,H-R()*760,14+R()*54,['#ffd36b','#ff9f7a','#fff1c9'][i%3])}c.globalAlpha=1;glow(540,H-560,300,'#fff1c988');flute(340,H-50,.2);flute(740,H-50,-.2);for(const[x,y,r]of[[540,640,34],[480,600,16],[610,610,18],[540,560,12]])star(x,H-y,r,'#fff6d8',4,.22);snow(50,'#ffe9a8',4)}},
-gifts:{n:'Подарки',i:'#fff',a:()=>[70,H-600],r(){sky('#0f5a48','#1b7a5f');for(let i=0;i<34;i++)star((i%6)*200+(i/6|0)%2*100+20,(i/6|0)*H/5+60,15,'#ffffff1f',4,.25);hill(H-120,12,5,1,'#f4faf7');gift(150,H-70,330,230,'#d92b3a','#b01c2b','#ffe08a');gift(500,H-60,380,290,'#f2b63d','#d3952a','#c21a27');gift(230,H-312,220,120,'#fff','#e3dcd2','#1b7a5f');gift(800,H-45,190,150,'#3f7fc4','#2d66a5','#fff');ball(95,H-90,56,'#e9b13d','#c78c22');snow(60)}},
-tang:{n:'Мандарины',i:'#fff',a:()=>[70,H-560],r(){sky('#b8322a','#d9542f');glow(540,H-240,560,'#ffcf7a55');box(0,H-130,W,130,'#8f231f');twig(330,H-330,3.5,330);twig(760,H-330,-.35,330);twig(300,H-150,2.95,330);twig(800,H-150,.2,330);tang(400,H-190,120,1);tang(690,H-190,124,0);tang(545,H-340,122,1);tang(890,H-130,86,1);tang(200,H-125,80,0);for(const[x,y]of[[320,70],[560,60],[760,62]]){star(x,H-y,34,'#7a4a25',8,.5);circ(x,H-y,9,'#4d2b13')}snow(40,'#ffffff',4)}},
-birds:{n:'Снегири',i:'#223049',a:()=>[70,H-620],r(){sky('#dbe6f2','#f7fafd');glow(800,H-700,400,'#ffffffcc');hill(H-190,40,6,2,'#c9d8e8');hill(H-90,20,5,0,'#fff');line('#5a3a26',30,-20,H-230,500,H-330,1100,H-270);line('#fff',12,-20,H-247,500,H-347,1100,H-287);line('#5a3a26',14,760,H-300,880,H-420,990,H-450);line('#5a3a26',14,180,H-262,110,H-390,60,H-420);bird(330,H-400,1.05,1);bird(640,H-408,1.15,-1);berries(130,H-250);berries(520,H-300);berries(870,H-295);berries(980,H-445);berries(60,H-415);snow(90,'#ffffff',9)}}
+wine:{n:'Келихи',i:'#fff1c9',a:()=>[70,H-680],r(){sky('#1d1038','#4a1f55','#8a3560');for(let i=0;i<46;i++){c.globalAlpha=.1+R()*.25;circ(R()*W,H-R()*760,14+R()*54,['#ffd36b','#ff9f7a','#fff1c9'][i%3])}c.globalAlpha=1;glow(540,H-560,300,'#fff1c988');flute(340,H-50,.2);flute(740,H-50,-.2);for(const[x,y,r]of[[540,640,34],[480,600,16],[610,610,18],[540,560,12]])star(x,H-y,r,'#fff6d8',4,.22);snow(50,'#ffe9a8',4)}},
+gifts:{n:'Подарунки',i:'#fff',a:()=>[70,H-600],r(){sky('#0f5a48','#1b7a5f');for(let i=0;i<34;i++)star((i%6)*200+(i/6|0)%2*100+20,(i/6|0)*H/5+60,15,'#ffffff1f',4,.25);hill(H-120,12,5,1,'#f4faf7');gift(150,H-70,330,230,'#d92b3a','#b01c2b','#ffe08a');gift(500,H-60,380,290,'#f2b63d','#d3952a','#c21a27');gift(230,H-312,220,120,'#fff','#e3dcd2','#1b7a5f');gift(800,H-45,190,150,'#3f7fc4','#2d66a5','#fff');ball(95,H-90,56,'#e9b13d','#c78c22');snow(60)}},
+tang:{n:'Мандарини',i:'#fff',a:()=>[70,H-560],r(){sky('#b8322a','#d9542f');glow(540,H-240,560,'#ffcf7a55');box(0,H-130,W,130,'#8f231f');twig(330,H-330,3.5,330);twig(760,H-330,-.35,330);twig(300,H-150,2.95,330);twig(800,H-150,.2,330);tang(400,H-190,120,1);tang(690,H-190,124,0);tang(545,H-340,122,1);tang(890,H-130,86,1);tang(200,H-125,80,0);for(const[x,y]of[[320,70],[560,60],[760,62]]){star(x,H-y,34,'#7a4a25',8,.5);circ(x,H-y,9,'#4d2b13')}snow(40,'#ffffff',4)}},
+birds:{n:'Снігурі',i:'#223049',a:()=>[70,H-620],r(){sky('#dbe6f2','#f7fafd');glow(800,H-700,400,'#ffffffcc');hill(H-190,40,6,2,'#c9d8e8');hill(H-90,20,5,0,'#fff');line('#5a3a26',30,-20,H-230,500,H-330,1100,H-270);line('#fff',12,-20,H-247,500,H-347,1100,H-287);line('#5a3a26',14,760,H-300,880,H-420,990,H-450);line('#5a3a26',14,180,H-262,110,H-390,60,H-420);bird(330,H-400,1.05,1);bird(640,H-408,1.15,-1);berries(130,H-250);berries(520,H-300);berries(870,H-295);berries(980,H-445);berries(60,H-415);snow(90,'#ffffff',9)}}
 };
 
 // ---------- Состояние
@@ -222,9 +222,9 @@ function render(cv,k,w){H=FMT[st.fmt][1];const q=w/W,key=k+st.fmt+w;cv.width=w;c
 // ---------- Интерфейс
 const full=document.createElement('canvas');let blob,url,tick=0;
 function big(){render(full,st.pic,W);const n=++tick;full.toBlob(b=>{if(n!==tick)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=$('big');i.width=W;i.height=H;i.src=url;i.alt=[st.to,st.head,st.body,st.from].filter(Boolean).join(' ')},'image/jpeg',.93)}
-function thumbs(){for(const b of $('pics').children){render(b.firstChild,b.dataset.k,300);b.setAttribute('aria-pressed',b.dataset.k===st.pic)}const ph=!S[st.pic];$('pos').hidden=!ph;$('del').hidden=!ph||!!photo(st.pic)?.gh;for(const b of $('lays').children)b.setAttribute('aria-pressed',b.dataset.k===st.lay);$('ldel').hidden=!st.lay||!!photo(st.lay)?.gh;$('pos').textContent=st.pos==='top'?'Текст вниз':'Текст вверх'}
-function build(){$('pics').replaceChildren(...[...photos.filter(p=>!p.t).map(p=>[p.id,'Свой фон']),...Object.entries(S).map(([k,v])=>[k,v.n])].map(([k,n])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',n);b.append(document.createElement('canvas'));b.onclick=()=>{st.pic=k;upd()};return b}));
- $('lays').replaceChildren(...photos.filter(p=>p.t).map(p=>{const b=document.createElement('button'),i=document.createElement('img');i.src=p.src;i.alt=p.n||'Свой текст';b.dataset.k=p.id;b.append(i);b.onclick=()=>{st.lay=st.lay===p.id?'':p.id;upd()};return b}))}
+function thumbs(){for(const b of $('pics').children){render(b.firstChild,b.dataset.k,300);b.setAttribute('aria-pressed',b.dataset.k===st.pic)}const ph=!S[st.pic];$('pos').hidden=!ph;$('del').hidden=!ph||!!photo(st.pic)?.gh;for(const b of $('lays').children)b.setAttribute('aria-pressed',b.dataset.k===st.lay);$('ldel').hidden=!st.lay||!!photo(st.lay)?.gh;$('pos').textContent=st.pos==='top'?'Текст униз':'Текст угору'}
+function build(){$('pics').replaceChildren(...[...photos.filter(p=>!p.t).map(p=>[p.id,'Своє тло']),...Object.entries(S).map(([k,v])=>[k,v.n])].map(([k,n])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',n);b.append(document.createElement('canvas'));b.onclick=()=>{st.pic=k;upd()};return b}));
+ $('lays').replaceChildren(...photos.filter(p=>p.t).map(p=>{const b=document.createElement('button'),i=document.createElement('img');i.src=p.src;i.alt=p.n||'Свій текст';b.dataset.k=p.id;b.append(i);b.onclick=()=>{st.lay=st.lay===p.id?'':p.id;upd()};return b}))}
 function group(id,o,key,then){$(id).replaceChildren(...Object.entries(o).map(([k,v])=>{const b=document.createElement('button');b.textContent=Array.isArray(v)?v[0]:v;b.dataset.k=k;b.onclick=()=>{st[key]=k;then&&then();upd()};return b}))}
 function pick(t){st.lay='';st.head=t[0];st.body=t[1]}
 function list(){$('txts').replaceChildren(...T[st.lang][st.cat].map(t=>{const b=document.createElement('button'),h=document.createElement('b');h.textContent=t[0];b.append(h,t[1]);b.setAttribute('aria-pressed',!st.lay&&t[0]===st.head&&t[1]===st.body);b.onclick=()=>{pick(t);upd()};return b}))}
@@ -235,16 +235,16 @@ group('cat',CATS,'cat');group('font',FONTS,'font');
 let tt;for(const i of['to','head','body','from'])$(i).oninput=e=>{st.lay='';st[i]=e.target.value;clearTimeout(tt);tt=setTimeout(()=>upd(true),180)};
 $('mix').onclick=()=>{const a=Object.keys(S).filter(k=>k!==st.pic),r=x=>x[Math.random()*x.length|0];st.pic=r(a);pick(r(T[st.lang][st.cat]));upd();scrollTo({top:0,behavior:'smooth'})};
 $('only').onclick=()=>{const v=document.createElement('canvas');v.width=W;v.height=H=FMT[st.fmt][1];c=v.getContext('2d');const k=st.pic;if(S[k]){const a=S[k].a();text(a[0],a[1],S[k].i,'')}else st.pos==='top'?text(60,H*.48,'#fff',''):text(H*.52,H-60,'#fff','');v.toBlob(b=>give(b,`tekst-${Date.now()%1e6}.png`),'image/png')};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText([st.to,st.head,st.body,st.from].filter(Boolean).join('\n'));say('Текст поздравления скопирован')}catch(e){say('Не получилось скопировать текст')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText([st.to,st.head,st.body,st.from].filter(Boolean).join('\n'));say('Текст привітання скопійовано')}catch(e){say('Не вдалося скопіювати текст')}};
 let dl=null,ready=false;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}ready=true})();
 const own=!window.claude,give=async(b,name)=>{if(own){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return}
- if(!dl){say(ready?'Нажмите и удерживайте открытку, затем выберите «Сохранить изображение»':'Ещё секунду, загрузка готовится. Нажмите снова');return}
- try{await dl.save({filename:name,data:b});say('Готово. Откройте файл в загрузках и отправьте в чат')}catch(e){say('Файл не сохранён. Попробуйте ещё раз или удерживайте открытку пальцем')}};
+ if(!dl){say(ready?'Натисніть і утримуйте листівку, потім виберіть «Зберегти зображення»':'Ще секунду, завантаження готується. Натисніть знову');return}
+ try{await dl.save({filename:name,data:b});say('Готово. Відкрийте файл у завантаженнях і надішліть у чат')}catch(e){say('Файл не збережено. Спробуйте ще раз або утримуйте листівку пальцем')}};
 const fname=()=>`otkrytka-${S[st.pic]?st.pic:'foto'}-${Date.now()%1e6}.jpg`;
 $('save').onclick=()=>{if(blob)give(blob,fname())};
-if(own&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})){$('share').hidden=false;$('copy').hidden=true;$('share').onclick=async()=>{try{await navigator.share({files:[new File([blob],fname(),{type:'image/jpeg'})]})}catch(e){if(e.name!=='AbortError')say('Не получилось отправить. Скачайте открытку')}}}
+if(own&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})){$('share').hidden=false;$('copy').hidden=true;$('share').onclick=async()=>{try{await navigator.share({files:[new File([blob],fname(),{type:'image/jpeg'})]})}catch(e){if(e.name!=='AbortError')say('Не вдалося надіслати. Завантажте листівку')}}}
 $('add').onclick=()=>$('file').click();
-const upload=(f,t)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onerror=()=>say('Этот файл не открылся. Подойдёт PNG, SVG или JPG');i.onload=async()=>{const a=i.width||W,b=i.height||W,s=/svg/.test(f.type)?W/a:Math.min(1,(t?W:1600)/Math.max(a,t?0:b)),v=document.createElement('canvas');v.width=a*s;v.height=b*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);URL.revokeObjectURL(u);const p={id:'ph'+Date.now(),src:v.toDataURL(t?'image/png':'image/jpeg',.82),t:t?1:0};photos.unshift(p);if(!keepPh())say('Добавлено, но память заполнена: после закрытия страницы файл исчезнет');await load(p);st[t?'lay':'pic']=p.id;build();upd()};i.src=u};
+const upload=(f,t)=>{if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onerror=()=>say('Цей файл не відкрився. Підійде PNG, SVG або JPG');i.onload=async()=>{const a=i.width||W,b=i.height||W,s=/svg/.test(f.type)?W/a:Math.min(1,(t?W:1600)/Math.max(a,t?0:b)),v=document.createElement('canvas');v.width=a*s;v.height=b*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);URL.revokeObjectURL(u);const p={id:'ph'+Date.now(),src:v.toDataURL(t?'image/png':'image/jpeg',.82),t:t?1:0};photos.unshift(p);if(!keepPh())say('Додано, але пам’ять заповнена: після закриття сторінки файл зникне');await load(p);st[t?'lay':'pic']=p.id;build();upd()};i.src=u};
 $('file').onchange=e=>{upload(e.target.files[0],0);e.target.value=''};
 $('ladd').onclick=()=>$('lfile').click();$('lfile').onchange=e=>{upload(e.target.files[0],1);e.target.value=''};
 $('ldel').onclick=()=>{photos=photos.filter(p=>p.id!==st.lay);keepPh();st.lay='';build();upd()};
@@ -256,7 +256,7 @@ Promise.all([...photos.map(load),...Object.values(FONTS).map(f=>document.fonts.l
 (async()=>{if(!location.hostname.endsWith('.github.io'))return;const user=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||location.hostname;
  for(const[dir,t]of[['fony',0],['teksty',1]])try{const q=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${dir}`);if(!q.ok)throw q.status;
   const add=(await q.json()).filter(f=>/\.(png|jpe?g|webp|svg)$/i.test(f.name)).map(f=>({id:'gh:'+dir+'/'+f.name,src:dir+'/'+encodeURIComponent(f.name),n:f.name.replace(/\.\w+$/,''),t,gh:1}));
-  await Promise.all(add.map(load));photos.push(...add.filter(p=>imgs[p.id]))}catch(e){if(e!==404)say('Не удалось прочитать папку '+dir+' на GitHub. Обновите страницу позже')}
+  await Promise.all(add.map(load));photos.push(...add.filter(p=>imgs[p.id]))}catch(e){if(e!==404)say('Не вдалося прочитати теку '+dir+' на GitHub. Оновіть сторінку пізніше')}
  build();upd(true)})();
 }
 </script></body></html>
