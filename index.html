@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Праздничные открытки</title>
-<meta name="claude:search" content="Конструктор новогодних и рождественских открыток: человек выбирает рисунок и поздравление на украинском или русском либо накладывает свой прозрачный текст PNG или SVG на фон, добавляет имя и подпись и скачивает картинку для мессенджера. Красная шапка с крупной открыткой, ниже сетка рисунков и список текстов. Greeting card maker, Christmas and New Year cards.">
+<meta name="claude:search" content="Конструктор новогодних и рождественских открыток: человек выбирает рисунок и поздравление на украинском, русском или английском либо накладывает свой прозрачный текст PNG или SVG на фон, добавляет имя и подпись и скачивает картинку для мессенджера. Красная шапка с крупной открыткой, ниже сетка рисунков и список текстов. Greeting card maker, Christmas and New Year cards.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lobster&family=Nunito:wght@500;700;800&family=Playfair+Display:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0c10);--ink:light-dark(#2a1216,#fbeeee);--soft:light-dark(#f9e9e8,#3a181e);--red:#ad1a2b;--on:light-dark(#0f4a3c,#8fdcc0);--ont:light-dark(#fff,#08251d);--mute:light-dark(#6d4a4e,#d3b0b3)}
@@ -118,7 +118,29 @@ work:[['Поздравляем с праздниками!','Спасибо за 
 ['С Новым годом, коллеги!','Здоровья вам и вашим семьям, вдохновения в работе и настоящего отдыха после неё.'],
 ['Счастливого Нового года!','Ценим ваше доверие и партнёрство. Мира, роста и успеха вашему делу!'],
 ['С праздником, команда!','Пусть дедлайны будут реальными, кофе — горячим, а выходные — действительно выходными.']],
-short:[['С Рождеством!','Тепла, мира и любви.'],['С Новым годом!','Здоровья, радости, мира!'],['С праздниками!','Пусть всё будет хорошо.'],['Весёлых праздников!','Крепко обнимаю!']]}};
+short:[['С Рождеством!','Тепла, мира и любви.'],['С Новым годом!','Здоровья, радости, мира!'],['С праздниками!','Пусть всё будет хорошо.'],['Весёлых праздников!','Крепко обнимаю!']]},
+en:{
+xmas:[['Merry Christmas!','May your home be warm, your table full of loved ones, and your heart at peace.'],
+['Christ is born!','Wishing your family peace, good health and a faith that gives you strength.'],
+['Have a blessed Christmas!','May the Christmas star light the way home for everyone who is missed.'],
+['A very merry Christmas!','Here’s to good food, joyful carols and happy news in every home!']],
+ny:[['Happy New Year 2027!','May it bring peace, good health and plenty of reasons to smile.'],
+['Happy New Year!','Leave the hard things in the old year and take all the good ones with you.'],
+['Wishing you a happy New Year!','May the wish you keep making finally come true.'],
+['Hello, 2027!','Twelve months of health, 52 weeks of joy and 365 peaceful days to you!']],
+fam:[['Happy holidays, my dears!','Thank you for being you. Take care of yourselves: you are my greatest treasure.'],
+['Happy New Year, family!','May our table always bring us together, and may the warmth of home reach us at any distance.'],
+['Happy holidays, my loves!','Good health, quiet nights and as much time together as we can get.'],
+['Sending you a big hug!','May our home always smell of pine, tangerines and happiness.']],
+fr:[['Happy holidays, my friend!','Fewer worries, more get-togethers, and may your power bank not be the only thing fully charged!'],
+['Happy New Year!','May your plans work out, and may the ones that don’t turn out even better.'],
+['Let’s celebrate!','Wishing you as much joy as the tangerines we’ll eat this holiday.'],
+['Have a great holiday!','Thanks for another year of friendship. Here’s to more talks, laughs and adventures!']],
+work:[['Season’s greetings!','Thank you for working with us. May the new year bring stability, exciting projects and great results.'],
+['Happy New Year, colleagues!','Good health to you and your families, inspiration at work and a proper rest after it.'],
+['Happy New Year!','We value your trust and partnership. Wishing you peace, growth and every success in business.'],
+['Happy holidays, team!','May the deadlines be realistic, the coffee hot and the days off truly off.']],
+short:[['Merry Christmas!','Warmth, peace and love.'],['Happy New Year!','Health, joy and peace!'],['Happy holidays!','May all be well.'],['Enjoy the holidays!','Big hugs!']]}};
 const FONTS={lob:['Lobster','Lobster',400,1],cav:['Рукописный','Caveat',700,1.2],play:['Классика','Playfair Display',700,.92],nun:['Простой','Nunito',800,.88]};
 const FMT={p:['Открытка',1350],q:['Квадрат',1080],s:['Сторис',1920]};
 const W=1080;
@@ -206,9 +228,9 @@ function build(){$('pics').replaceChildren(...[...photos.filter(p=>!p.t).map(p=>
 function group(id,o,key,then){$(id).replaceChildren(...Object.entries(o).map(([k,v])=>{const b=document.createElement('button');b.textContent=Array.isArray(v)?v[0]:v;b.dataset.k=k;b.onclick=()=>{st[key]=k;then&&then();upd()};return b}))}
 function pick(t){st.lay='';st.head=t[0];st.body=t[1]}
 function list(){$('txts').replaceChildren(...T[st.lang][st.cat].map(t=>{const b=document.createElement('button'),h=document.createElement('b');h.textContent=t[0];b.append(h,t[1]);b.setAttribute('aria-pressed',!st.lay&&t[0]===st.head&&t[1]===st.body);b.onclick=()=>{pick(t);upd()};return b}))}
-function upd(typing){keep();big();thumbs();list();for(const[i,k]of[['fmt','fmt'],['lang','lang'],['cat','cat'],['font','font']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.k===st[k]);if(typing!==true)for(const i of['to','head','body','from'])$(i).value=st[i]}
+function upd(typing){keep();big();thumbs();list();for(const[i,k]of[['fmt','fmt'],['lang','lang'],['cat','cat'],['font','font']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.k===st[k]);$('to').placeholder={uk:'Дорога Марино!',ru:'Дорогая Марина!',en:'Dear Maryna,'}[st.lang];if(typing!==true)for(const i of['to','head','body','from'])$(i).value=st[i]}
 let mt;const say=t=>{$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',6000)};
-group('fmt',FMT,'fmt');group('lang',{uk:'Українська',ru:'Русский'},'lang',()=>{const o=st.lang==='uk'?'ru':'uk';for(const k in T[o]){const i=T[o][k].findIndex(t=>t[0]===st.head&&t[1]===st.body);if(i>=0){pick(T[st.lang][k][i]);break}}});
+group('fmt',FMT,'fmt');group('lang',{uk:'Українська',ru:'Русский',en:'English'},'lang',()=>{for(const o in T)for(const k in T[o]){const i=T[o][k].findIndex(t=>t[0]===st.head&&t[1]===st.body);if(i>=0){const l=st.lay;pick(T[st.lang][k][i]);st.lay=l;return}}});
 group('cat',CATS,'cat');group('font',FONTS,'font');
 let tt;for(const i of['to','head','body','from'])$(i).oninput=e=>{st.lay='';st[i]=e.target.value;clearTimeout(tt);tt=setTimeout(()=>upd(true),180)};
 $('mix').onclick=()=>{const a=Object.keys(S).filter(k=>k!==st.pic),r=x=>x[Math.random()*x.length|0];st.pic=r(a);pick(r(T[st.lang][st.cat]));upd();scrollTo({top:0,behavior:'smooth'})};
